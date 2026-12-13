@@ -31,6 +31,25 @@ test('complete chapter pages are readable and mobile layouts never overflow', as
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
   }
 });
+test('chapter index, alphabetical filtering and numbered pages are navigable and shareable', async ({ page }) => {
+  await page.goto('/chapters/');
+  await expect(page.getByRole('heading', { name: 'Explore the chapters.' })).toBeVisible();
+  await expect(page.locator('.chapter-grid a')).toHaveCount(15);
+  await page.locator('.chapter-grid a').first().click();
+  await expect(page.locator('h1')).toHaveText('CLI Tools');
+  await expect(page.locator('.chapter-pagination')).toContainText('GUI Tools');
+  await page.goto('/');
+  await page.locator('#alphabet').getByRole('button', { name: 'G', exact: true }).click();
+  await expect(page).toHaveURL(/initial=G/);
+  await expect(page.locator('.card h3').first()).toHaveText(/^G/i);
+  await page.locator('#page-numbers').getByRole('button', { name: 'Page 2', exact: true }).click();
+  await expect(page).toHaveURL(/page=2/);
+  await page.reload();
+  await expect(page.locator('#page-label')).toContainText('Page 2');
+  await expect(page.locator('#alphabet').getByRole('button', { name: 'G', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: /Explore containers/ }).click();
+  await expect(page.locator('#search')).toHaveValue('containers');
+});
 test('AI consent, grounded response and service failures are explicit', async ({ page }) => {
   await page.goto('/');
   await page.locator('#ai-open').click();

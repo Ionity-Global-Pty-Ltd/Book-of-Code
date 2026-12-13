@@ -9,10 +9,17 @@ let book;
 let chapter = '';
 let savedOnly = false;
 let page = 1;
+let initial = '';
 let activeEntry;
 let preferences = { saved: [], ratings: {} };
 const pageSize = 18;
-const icons = ['⌘', '◈', '⌕', '▤', '⇄', '▱', '≡', '▦', '◉', '◇', '✳', '{}', '>_', '⌥', 'ƒ'];
+const icons = ['terminal', 'layers', 'book', 'layers', 'network'];
+const initials = ['All', '0–9', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '#'];
+
+function initialOf(name) {
+  const first = name.trim().charAt(0).toUpperCase();
+  return /^[A-Z]$/.test(first) ? first : /^[0-9]$/.test(first) ? '0–9' : '#';
+}
 
 function toast(message) {
   $('toast').textContent = message;
@@ -32,6 +39,8 @@ function updateUrl() {
   if ($('safety').value) params.set('safety', $('safety').value);
   if ($('sort').value !== 'relevance') params.set('sort', $('sort').value);
   if (savedOnly) params.set('saved', '1');
+  if (initial) params.set('initial', initial);
+  if (page > 1) params.set('page', String(page));
   if (activeEntry) params.set('resource', activeEntry);
   history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`);
 }
@@ -39,6 +48,7 @@ function results() {
   const entries = book.entries.filter(entry =>
     (!chapter || entry.chapter === chapter) &&
     (!savedOnly || preferences.saved.includes(entry.id)) &&
+    (!initial || initialOf(entry.name) === initial) &&
     (!$('section').value || entry.section === $('section').value) &&
     (!$('safety').value || entry.safety === $('safety').value));
   const ranked = rank(entries, $('search').value);
@@ -58,11 +68,17 @@ function render() {
   $('saved-count').textContent = preferences.saved.length;
   $('library').classList.toggle('active', !savedOnly && !chapter);
   $('saved').classList.toggle('active', savedOnly);
+  $('chapter-read').hidden = !currentChapter;
+  if (currentChapter) $('chapter-read').href = `./chapters/${currentChapter.id}/`;
+  $('alphabet').innerHTML = initials.map(label => {
+    const value = label === 'All' ? '' : label;
+    return `<button type="button" class="${initial === value ? 'active' : ''}" data-initial="${value}" aria-pressed="${initial === value}">${label}</button>`;
+  }).join('');
   document.querySelectorAll('.chapter').forEach(button => button.classList.toggle('active', button.dataset.chapter === chapter));
   $('cards').innerHTML = filtered.slice((page - 1) * pageSize, page * pageSize).map(entry => {
     const index = book.chapters.findIndex(item => item.id === entry.chapter);
     const saved = preferences.saved.includes(entry.id);
-    return `<article class="card"><div class="card-top"><div class="card-icon" aria-hidden="true">${escape(icons[index] || '▤')}</div>
+    return `<article class="card"><div class="card-top"><div class="card-icon" aria-hidden="true"><svg><use href="./assets/icons.svg#${icons[index % icons.length] || 'book'}"></use></svg></div>
       <button class="save ${saved ? 'selected' : ''}" data-save="${entry.id}" aria-label="${saved ? 'Unsave' : 'Save'} ${escape(entry.name)}" aria-pressed="${saved}">${saved ? '★' : '☆'}</button></div>
       <div class="topic" title="${escape(entry.section)}">${escape(entry.section)}</div>
       <h3><button class="resource-title" data-detail="${entry.id}">${escape(entry.name)}</button></h3>
@@ -73,6 +89,10 @@ function render() {
       <a href="${escape(entry.url)}" target="_blank" rel="noopener noreferrer">Visit source ↗</a></div></article>`;
   }).join('') || '<div class="empty">Nothing here yet. Try a broader search, reset your filters, or save a resource to your reading list.</div>';
   $('page-label').textContent = `Page ${page} of ${pages}`;
+  const visiblePages = [...new Set([1, page - 1, page, page + 1, pages].filter(number => number >= 1 && number <= pages))].sort((a, b) => a - b);
+  $('page-numbers').innerHTML = visiblePages.map((number, index) =>
+    `${index && number - visiblePages[index - 1] > 1 ? '<span aria-hidden="true">…</span>' : ''}<button type="button" class="page-number ${number === page ? 'active' : ''}" data-page="${number}" aria-label="Page ${number}" ${number === page ? 'aria-current="page"' : ''}>${number}</button>`
+  ).join('');
   $('previous').disabled = page <= 1;
   $('next').disabled = page >= pages;
   updateUrl();
@@ -104,7 +124,7 @@ function detail(id) {
   if (!$('detail').open) $('detail').showModal();
 }
 function reset() {
-  chapter = ''; savedOnly = false; page = 1;
+  chapter = ''; savedOnly = false; page = 1; initial = '';
   $('search').value = ''; $('section').value = ''; $('safety').value = ''; $('sort').value = 'relevance';
   render();
 }
@@ -131,6 +151,9 @@ async function init() {
     const params = new URLSearchParams(location.search);
     chapter = book.chapters.some(item => item.id === params.get('chapter')) ? params.get('chapter') : '';
     savedOnly = params.get('saved') === '1';
+    initial = initials.slice(1).includes(params.get('initial')) ? params.get('initial') : '';
+    const requestedPage = Number(params.get('page'));
+    page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
     $('search').value = params.get('q') || '';
     for (const [id, key] of [['section', 'topic'], ['safety', 'safety'], ['sort', 'sort']]) {
       if ([...$(id).options].some(option => option.value === params.get(key))) $(id).value = params.get(key);
@@ -161,6 +184,17 @@ async function init() {
   $('saved').addEventListener('click', () => { chapter = ''; savedOnly = true; page = 1; render(); });
   $('search').addEventListener('input', () => { page = 1; render(); });
   for (const id of ['section', 'safety', 'sort']) $(id).addEventListener('change', () => { page = 1; render(); });
+  $('alphabet').addEventListener('click', event => {
+    const button = event.target.closest('[data-initial]');
+    if (button) { initial = button.dataset.initial; page = 1; render(); }
+  });
+  $('page-numbers').addEventListener('click', event => {
+    const button = event.target.closest('[data-page]');
+    if (button) { page = Number(button.dataset.page); render(); $('catalog').scrollIntoView({ behavior: 'smooth' }); }
+  });
+  document.querySelectorAll('[data-query]').forEach(button => button.addEventListener('click', () => {
+    reset(); $('search').value = button.dataset.query; render(); $('catalog').scrollIntoView({ behavior: 'smooth' });
+  }));
   for (const [id, delta] of [['previous', -1], ['next', 1]]) $(id).addEventListener('click', () => { page += delta; render(); $('catalog').scrollIntoView({ behavior: 'smooth' }); });
 }
 document.querySelectorAll('dialog').forEach(dialog => {

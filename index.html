@@ -3,15 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111c1a">
-  <meta name="description" content="The complete Book of Secret Knowledge, reimagined as a searchable study library. Tools, examples, chapter pages, personal ratings, and safety guidance.">
+  <meta name="theme-color" content="#071827">
+  <meta name="description" content="Explore the Book of Code by Ionity Global: a searchable guide to developer tools, networking, containers, and shell examples, organized into chapters.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Book of Code by Ionity Global">
+  <meta property="og:title" content="Book of Code | Ionity Global">
+  <meta property="og:description" content="Explore developer tools, practical examples, and complete chapters in an open knowledge library.">
+  <meta property="og:url" content="https://ionity-global-pty-ltd.github.io/Book-of-Code/">
+  <meta property="og:image" content="https://ionity-global-pty-ltd.github.io/Book-of-Code/assets/Ionity_Global_Pty_LTD_Transparrent_optimized_1000.png">
+  <meta property="og:image:alt" content="Ionity Global logo">
+  <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://ionity-global-pty-ltd.github.io/Book-of-Code/">
-  <title>Book of Code — A field guide for curious builders</title>
+  <title>Book of Code | Ionity Global's open knowledge library</title>
   <link rel="icon" href="./assets/book.svg" type="image/svg+xml">
 </head>
 <body>
   <aside class="sidebar">
-    <a class="brand" href="./"><img src="./assets/book.svg" alt="" width="34" height="34"><span>Book of Code<small>THE KNOWLEDGE LIBRARY</small></span></a>
+    <a class="brand" href="./"><img class="brand-logo" src="./assets/Ionity_Global_Pty_LTD_Transparrent_optimized_1000.png" alt="Ionity Global"><span>Book of Code<small>AN IONITY GLOBAL LIBRARY</small></span></a>
     <div class="nav-label">YOUR WORKSPACE</div>
     <button class="nav-item active" id="library">▦ <span>Explore library</span><span class="count" id="total">—</span></button>
     <button class="nav-item" id="saved">☆ <span>Reading list</span><span class="count" id="saved-count">0</span></button>
@@ -23,20 +32,25 @@
     <header class="topbar"><span>Library <span class="slash">/</span> <strong id="breadcrumb">Explore</strong></span><div><a href="https://github.com/Ionity-Global-Pty-Ltd/Book-of-Code" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button id="ai-open" class="button dark">✧ Ask AI</button></div></header>
     <main>
       <section class="hero">
-        <div class="hero-copy"><div class="eyebrow"><span class="status-dot"></span> THE COMPLETE, OPEN-SOURCE EDITION</div><h1>Good knowledge.<br><span>Great possibilities.</span></h1><p>A field guide for curious builders. Discover tools, learn by example, and keep the knowledge that matters.</p><a class="hero-link" href="#catalog">Find your next discovery <span>↘</span></a></div>
+        <div class="hero-copy"><div class="eyebrow"><span class="status-dot"></span> IONITY GLOBAL · OPEN KNOWLEDGE</div><h1>Knowledge for<br><span>what comes next.</span></h1><p>Explore a complete field guide to tools, systems and practical examples. Find your starting point, then go deeper at your own pace.</p><a class="hero-link" href="#catalog">Explore the library <span>↘</span></a></div>
         <img class="hero-art" src="./assets/library.svg" alt="Illustrated stack of code books with an orbiting compass" width="390" height="290">
       </section>
       <section class="stats" aria-label="Library overview"><div><strong id="stat-resources">—</strong><span>indexed resources</span></div><div><strong id="stat-chapters">15</strong><span>complete chapters</span></div><div><strong>100%</strong><span>open knowledge</span></div><div><strong>Yours</strong><span>a personal study space</span></div></section>
+      <section class="getting-started" aria-labelledby="start-heading">
+        <div><div class="eyebrow">START WITH A QUESTION</div><h2 id="start-heading">Find your way in.</h2><p>Choose an example to search the library, or browse the original chapters.</p></div>
+        <div class="example-list"><button class="example" data-query="network monitoring"><svg aria-hidden="true"><use href="./assets/icons.svg#network"></use></svg><span><strong>Understand networks</strong><small>Example: network monitoring</small></span><span aria-hidden="true">↗</span></button><button class="example" data-query="containers"><svg aria-hidden="true"><use href="./assets/icons.svg#layers"></use></svg><span><strong>Explore containers</strong><small>Example: container tools</small></span><span aria-hidden="true">↗</span></button><button class="example" data-query="shell"><svg aria-hidden="true"><use href="./assets/icons.svg#terminal"></use></svg><span><strong>Learn the command line</strong><small>Example: shell resources</small></span><span aria-hidden="true">↗</span></button></div>
+      </section>
       <section id="catalog">
         <div class="section-heading"><div><div class="eyebrow">A LITTLE CURIOSITY GOES A LONG WAY</div><h2 id="heading">Explore the library</h2></div><div><a id="chapter-read" class="button" href="./chapters/" hidden>Read chapter ↗</a><button id="reset" class="text-button">Reset filters ↺</button></div></div>
         <div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search resources" placeholder="Search tools, topics, or ask: how do I monitor a network?"><kbd>/</kbd></div>
         <div class="filters"><label>Topic <select id="section"><option value="">All topics</option></select></label><label>Safety <select id="safety"><option value="">All guidance</option><option>Review before use</option><option>Authorized lab only</option></select></label><label>Sort <select id="sort"><option value="relevance">Relevance</option><option value="importance">Importance</option><option value="name">A–Z</option><option value="effectiveness">My effectiveness</option></select></label><span class="search-note">Local intent search · no tracking</span></div>
+        <div class="alphabet-wrap"><span>Browse by name</span><nav id="alphabet" class="alphabet" aria-label="Filter resources by first character"></nav></div>
         <div class="results-bar"><span id="results-count" role="status" aria-live="polite">Loading the complete catalogue…</span><span>Suggested importance · personal effectiveness</span></div>
         <div id="cards" class="cards"></div>
-        <div class="pagination"><button id="previous" class="button">← Previous</button><span id="page-label"></span><button id="next" class="button">Next →</button></div>
+        <nav class="pagination" aria-label="Resource pages"><button id="previous" class="button">← Previous</button><span id="page-label" aria-live="polite"></span><div id="page-numbers" class="page-numbers"></div><button id="next" class="button">Next →</button></nav>
       </section>
       <section class="study-banner"><div><span class="eyebrow">READ BEYOND THE CARD</span><h3>A whole book, not just a collection of links.</h3><p>Every original chapter and shell example is preserved in a shareable reading page.</p></div><a href="./chapters/" class="button dark">Open the book ↗</a></section>
-      <footer>Adapted from <a href="https://github.com/trimstray/the-book-of-secret-knowledge" target="_blank" rel="noopener noreferrer">trimstray’s The Book of Secret Knowledge</a>. MIT © 2017 trimstray.<br>Ratings are study aids, not audited benchmarks or safety guarantees. <a href="./data/upstream.md">Full source</a> · <a href="./sitemap.xml">Page index</a> · <a href="./data/upstream-LICENSE.md">License</a></footer>
+      <footer>Curated for Ionity Global · Adapted from <a href="https://github.com/trimstray/the-book-of-secret-knowledge" target="_blank" rel="noopener noreferrer">trimstray’s The Book of Secret Knowledge</a>. MIT © 2017 trimstray.<br>Ratings are study aids, not audited benchmarks or safety guarantees. <a href="./data/upstream.md">Full source</a> · <a href="./sitemap.xml">Page index</a> · <a href="./data/upstream-LICENSE.md">Source license</a> · <a href="./assets/ionity-assets-LICENSE.txt">Brand asset license</a></footer>
     </main>
   </div>
   <dialog id="detail" aria-labelledby="detail-title"><button class="close" aria-label="Close resource details">×</button><div id="detail-content"></div></dialog>
