@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="290" viewBox="0 0 390 290">
+<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d6dccf"/></pattern></defs>
+<rect width="390" height="290" fill="url(#dots)"/><ellipse cx="207" cy="252" rx="143" ry="15" fill="#dde2d6"/>
+<path d="M56 206 223 171 339 212 171 254z" fill="#192f29"/><path d="m56 206 115 40v8L56 214z" fill="#325047"/><path d="m171 246 168-34v9l-168 33" fill="#e6ebd8"/>
+<path d="m68 174 158-38 109 40-158 42z" fill="#b5d2a4"/><path d="m68 174 109 36v8L68 182z" fill="#88ad7c"/><path d="m177 210 158-34v10l-158 32" fill="#f7f8ec"/>
+<path d="m81 138 153-40 91 39-153 42z" fill="#dfb789"/><path d="m81 138 91 33v8l-91-32z" fill="#b98d61"/><path d="m172 171 153-34v10l-153 32" fill="#fff3db"/>
+<path d="m104 104 138-34 74 34-138 36z" fill="#223d32"/><path d="m104 104 74 27v9l-74-27z" fill="#41634f"/><path d="m178 131 138-27v10l-138 26" fill="#e8eddf"/>
+<g fill="none" stroke="#bfe2ae" stroke-width="2"><path d="m171 98-14 6 14 6m39-19 14 6-14 6m-23 7 10-18"/></g>
+<circle cx="306" cy="58" r="32" fill="#f8f8ed" stroke="#afc3a0"/><path d="m298 45 18 25-29-7z" fill="#325445"/><path d="m298 45 2 17-13 1" fill="#c8dfa9"/><circle cx="300" cy="62" r="3" fill="#f8f8ed"/>
+<path d="M45 128c-29-70 96-98 150-83m132 30c36 32 35 90 3 107" stroke="#9cb48d" stroke-dasharray="4 6" fill="none"/>
+<g fill="#a4bb94"><path d="M68 53h2v14h-2z"/><path d="M62 59h14v2H62z"/><circle cx="351" cy="153" r="4"/><circle cx="120" cy="38" r="3"/></g>
+<text x="112" y="201" font-family="monospace" font-size="9" fill="#315442" transform="rotate(19 112 201)">FIELD NOTES / 02</text></svg>
