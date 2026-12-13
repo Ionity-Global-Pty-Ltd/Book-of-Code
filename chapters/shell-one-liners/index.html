@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shell One-liners | Book of Code</title>
+<meta name="description" content="Shell One-liners: the complete chapter from The Book of Secret Knowledge.">
+<link rel="canonical" href="https://ionity-global-pty-ltd.github.io/Book-of-Code/chapters/shell-one-liners/"><link rel="stylesheet" href="../../reader.css"></head>
+<body><header><a href="../../">← Book of Code</a><span>THE COMPLETE EDITION</span></header>
+<main><div class="notice">Study, don't blindly execute. Examples may alter systems or require authorization. Links and tools are not safety-certified.</div>
+<article><h4>Shell One-liners  <a href="#anger-table-of-contents" target="_blank" rel="noopener noreferrer"><sup>[TOC]</sup></a></h4>
+<h5>Table of Contents</h5>
+<ul>
+<li><a href="#tool-terminal" target="_blank" rel="noopener noreferrer">terminal</a></li>
+<li><a href="#tool-busybox" target="_blank" rel="noopener noreferrer">busybox</a></li>
+<li><a href="#tool-mount" target="_blank" rel="noopener noreferrer">mount</a></li>
+<li><a href="#tool-fuser" target="_blank" rel="noopener noreferrer">fuser</a></li>
+<li><a href="#tool-lsof" target="_blank" rel="noopener noreferrer">lsof</a></li>
+<li><a href="#tool-ps" target="_blank" rel="noopener noreferrer">ps</a></li>
+<li><a href="#tool-top" target="_blank" rel="noopener noreferrer">top</a></li>
+<li><a href="#tool-vmstat" target="_blank" rel="noopener noreferrer">vmstat</a></li>
+<li><a href="#tool-iostat" target="_blank" rel="noopener noreferrer">iostat</a></li>
+<li><a href="#tool-strace" target="_blank" rel="noopener noreferrer">strace</a></li>
+<li><a href="#tool-kill" target="_blank" rel="noopener noreferrer">kill</a></li>
+<li><a href="#tool-find" target="_blank" rel="noopener noreferrer">find</a></li>
+<li><a href="#tool-diff" target="_blank" rel="noopener noreferrer">diff</a></li>
+<li><a href="#tool-vimdiff" target="_blank" rel="noopener noreferrer">vimdiff</a></li>
+<li><a href="#tool-tail" target="_blank" rel="noopener noreferrer">tail</a></li>
+<li><a href="#tool-cpulimit" target="_blank" rel="noopener noreferrer">cpulimit</a></li>
+<li><a href="#tool-pwdx" target="_blank" rel="noopener noreferrer">pwdx</a></li>
+<li><a href="#tool-tr" target="_blank" rel="noopener noreferrer">tr</a></li>
+<li><a href="#tool-chmod" target="_blank" rel="noopener noreferrer">chmod</a></li>
+<li><a href="#tool-who" target="_blank" rel="noopener noreferrer">who</a></li>
+<li><a href="#tool-last" target="_blank" rel="noopener noreferrer">last</a></li>
+<li><a href="#tool-screen" target="_blank" rel="noopener noreferrer">screen</a></li>
+<li><a href="#tool-script" target="_blank" rel="noopener noreferrer">script</a></li>
+<li><a href="#tool-du" target="_blank" rel="noopener noreferrer">du</a></li>
+<li><a href="#tool-inotifywait" target="_blank" rel="noopener noreferrer">inotifywait</a></li>
+<li><a href="#tool-openssl" target="_blank" rel="noopener noreferrer">openssl</a></li>
+<li><a href="#tool-secure-delete" target="_blank" rel="noopener noreferrer">secure-delete</a></li>
+<li><a href="#tool-dd" target="_blank" rel="noopener noreferrer">dd</a></li>
+<li><a href="#tool-gpg" target="_blank" rel="noopener noreferrer">gpg</a></li>
+<li><a href="#tool-system-other" target="_blank" rel="noopener noreferrer">system-other</a></li>
+<li><a href="#tool-curl" target="_blank" rel="noopener noreferrer">curl</a></li>
+<li><a href="#tool-httpie" target="_blank" rel="noopener noreferrer">httpie</a></li>
+<li><a href="#tool-ssh" target="_blank" rel="noopener noreferrer">ssh</a></li>
+<li><a href="#tool-linux-dev" target="_blank" rel="noopener noreferrer">linux-dev</a></li>
+<li><a href="#tool-tcpdump" target="_blank" rel="noopener noreferrer">tcpdump</a></li>
+<li><a href="#tool-tcpick" target="_blank" rel="noopener noreferrer">tcpick</a></li>
+<li><a href="#tool-ngrep" target="_blank" rel="noopener noreferrer">ngrep</a></li>
+<li><a href="#tool-hping3" target="_blank" rel="noopener noreferrer">hping3</a></li>
+<li><a href="#tool-nmap" target="_blank" rel="noopener noreferrer">nmap</a></li>
+<li><a href="#tool-netcat" target="_blank" rel="noopener noreferrer">netcat</a></li>
+<li><a href="#tool-socat" target="_blank" rel="noopener noreferrer">socat</a></li>
+<li><a href="#tool-p0f" target="_blank" rel="noopener noreferrer">p0f</a></li>
+<li><a href="#tool-gnutls-cli" target="_blank" rel="noopener noreferrer">gnutls-cli</a></li>
+<li><a href="#tool-netstat" target="_blank" rel="noopener noreferrer">netstat</a></li>
+<li><a href="#tool-rsync" target="_blank" rel="noopener noreferrer">rsync</a></li>
+<li><a href="#tool-host" target="_blank" rel="noopener noreferrer">host</a></li>
+<li><a href="#tool-dig" target="_blank" rel="noopener noreferrer">dig</a></li>
+<li><a href="#tool-certbot" target="_blank" rel="noopener noreferrer">certbot</a></li>
+<li><a href="#tool-network-other" target="_blank" rel="noopener noreferrer">network-other</a></li>
+<li><a href="#tool-git" target="_blank" rel="noopener noreferrer">git</a></li>
+<li><a href="#tool-awk" target="_blank" rel="noopener noreferrer">awk</a></li>
+<li><a href="#tool-sed" target="_blank" rel="noopener noreferrer">sed</a></li>
+<li><a href="#tool-grep" target="_blank" rel="noopener noreferrer">grep</a></li>
+<li><a href="#tool-perl" target="_blank" rel="noopener noreferrer">perl</a></li>
+</ul>
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Linux_console" target="_blank" rel="noopener noreferrer">terminal</a></h5>
+<h6>Reload shell without exit</h6>
+<pre><code class="language-bash">exec $SHELL -l
+</code></pre>
+<h6>Close shell keeping all subprocess running</h6>
+<pre><code class="language-bash">disown -a &amp;&amp; exit
+</code></pre>
+<h6>Exit without saving shell history</h6>
+<pre><code class="language-bash">kill -9 $$
+unset HISTFILE &amp;&amp; exit
+</code></pre>
+<h6>Perform a branching conditional</h6>
+<pre><code class="language-bash">true &amp;&amp; echo success
+false || echo failed
+</code></pre>
+<h6>Pipe stdout and stderr to separate commands</h6>
+<pre><code class="language-bash">some_command &gt; &gt;(/bin/cmd_for_stdout) 2&gt; &gt;(/bin/cmd_for_stderr)
+</code></pre>
+<h6>Redirect stdout and stderr each to separate files and print both to the screen</h6>
+<pre><code class="language-bash">(some_command 2&gt;&amp;1 1&gt;&amp;3 | tee errorlog ) 3&gt;&amp;1 1&gt;&amp;2 | tee stdoutlog
+</code></pre>
+<h6>List of commands you use most often</h6>
+<pre><code class="language-bash">history | \
+awk '{CMD[$2]++;count++;}END { for (a in CMD)print CMD[a] " " CMD[a]/count*100 "% " a;}' | \
+grep -v "./" | \
+column -c3 -s " " -t | \
+sort -nr | nl |  head -n 20
+</code></pre>
+<h6>Sterilize bash history</h6>
+<pre><code class="language-bash">function sterile() {
+
+  history | awk '$2 != "history" { $1=""; print $0 }' | egrep -vi "\
+curl\b+.*(-E|--cert)\b+.*\b*|\
+curl\b+.*--pass\b+.*\b*|\
+curl\b+.*(-U|--proxy-user).*:.*\b*|\
+curl\b+.*(-u|--user).*:.*\b*
+.*(-H|--header).*(token|auth.*)\b+.*|\
+wget\b+.*--.*password\b+.*\b*|\
+http.?://.+:.+@.*\
+" &gt; $HOME/histbuff; history -r $HOME/histbuff;
+
+}
+
+export PROMPT_COMMAND="sterile"
+</code></pre>
+<blockquote>
+<p>Look also: <a href="https://github.com/lbonanomi/go/blob/master/revisionist.go" target="_blank" rel="noopener noreferrer">A naive utility to censor credentials in command history</a>.</p>
+</blockquote>
+<h6>Quickly backup a file</h6>
+<pre><code class="language-bash">cp filename{,.orig}
+</code></pre>
+<h6>Empty a file (truncate to 0 size)</h6>
+<pre><code class="language-bash">&gt;filename
+</code></pre>
+<h6>Delete all files in a folder that don't match a certain file extension</h6>
+<pre><code class="language-bash">rm !(*.foo|*.bar|*.baz)
+</code></pre>
+<h6>Pass multi-line string to a file</h6>
+<pre><code class="language-bash"># cat  &gt;filename ... - overwrite the file
+# cat &gt;&gt;filename ... - append to a file
+cat &gt; filename &lt;&lt; __EOF__
+data data data
+__EOF__
+</code></pre>
+<h6>Edit a file on a remote host using vim</h6>
+<pre><code class="language-bash">vim scp://user@host//etc/fstab
+</code></pre>
+<h6>Create a directory and change into it at the same time</h6>
+<pre><code class="language-bash">mkd() { mkdir -p "$@" &amp;&amp; cd "$@"; }
+</code></pre>
+<h6>Convert uppercase files to lowercase files</h6>
+<pre><code class="language-bash">rename 'y/A-Z/a-z/' *
+</code></pre>
+<h6>Print a row of characters across the terminal</h6>
+<pre><code class="language-bash">printf "%`tput cols`s" | tr ' ' '#'
+</code></pre>
+<h6>Show shell history without line numbers</h6>
+<pre><code class="language-bash">history | cut -c 8-
+fc -l -n 1 | sed 's/^\s*//'
+</code></pre>
+<h6>Run command(s) after exit session</h6>
+<pre><code class="language-bash">cat &gt; /etc/profile &lt;&lt; __EOF__
+_after_logout() {
+
+  username=$(whoami)
+
+  for _pid in $(ps afx | grep sshd | grep "$username" | awk '{print $1}') ; do
+
+    kill -9 $_pid
+
+  done
+
+}
+trap _after_logout EXIT
+__EOF__
+</code></pre>
+<h6>Generate a sequence of numbers</h6>
+<pre><code class="language-bash">for ((i=1; i&lt;=10; i+=2)) ; do echo $i ; done
+# alternative: seq 1 2 10
+
+for ((i=5; i&lt;=10; ++i)) ; do printf '%02d\n' $i ; done
+# alternative: seq -w 5 10
+
+for i in {1..10} ; do echo $i ; done
+</code></pre>
+<h6>Simple Bash filewatching</h6>
+<pre><code class="language-bash">unset MAIL; export MAILCHECK=1; export MAILPATH='$FILE_TO_WATCH?$MESSAGE'
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://www.busybox.net/" target="_blank" rel="noopener noreferrer">busybox</a></h5>
+<h6>Static HTTP web server</h6>
+<pre><code class="language-bash">busybox httpd -p $PORT -h $HOME [-c httpd.conf]
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Mount_(Unix)" target="_blank" rel="noopener noreferrer">mount</a></h5>
+<h6>Mount a temporary ram partition</h6>
+<pre><code class="language-bash">mount -t tmpfs tmpfs /mnt -o size=64M
+</code></pre>
+<ul>
+<li><code>-t</code> - filesystem type</li>
+<li><code>-o</code> - mount options</li>
+</ul>
+<h6>Remount a filesystem as read/write</h6>
+<pre><code class="language-bash">mount -o remount,rw /
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Fuser_(Unix)" target="_blank" rel="noopener noreferrer">fuser</a></h5>
+<h6>Show which processes use the files/directories</h6>
+<pre><code class="language-bash">fuser /var/log/daemon.log
+fuser -v /home/supervisor
+</code></pre>
+<h6>Kills a process that is locking a file</h6>
+<pre><code class="language-bash">fuser -ki filename
+</code></pre>
+<ul>
+<li><code>-i</code> - interactive option</li>
+</ul>
+<h6>Kills a process that is locking a file with specific signal</h6>
+<pre><code class="language-bash">fuser -k -HUP filename
+</code></pre>
+<ul>
+<li><code>--list-signals</code> - list available signal names</li>
+</ul>
+<h6>Show what PID is listening on specific port</h6>
+<pre><code class="language-bash">fuser -v 53/udp
+</code></pre>
+<h6>Show all processes using the named filesystems or block device</h6>
+<pre><code class="language-bash">fuser -mv /var/www
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Lsof" target="_blank" rel="noopener noreferrer">lsof</a></h5>
+<h6>Show process that use internet connection at the moment</h6>
+<pre><code class="language-bash">lsof -P -i -n
+</code></pre>
+<h6>Show process that use specific port number</h6>
+<pre><code class="language-bash">lsof -i tcp:443
+</code></pre>
+<h6>Lists all listening ports together with the PID of the associated process</h6>
+<pre><code class="language-bash">lsof -Pan -i tcp -i udp
+</code></pre>
+<h6>List all open ports and their owning executables</h6>
+<pre><code class="language-bash">lsof -i -P | grep -i "listen"
+</code></pre>
+<h6>Show all open ports</h6>
+<pre><code class="language-bash">lsof -Pnl -i
+</code></pre>
+<h6>Show open ports (LISTEN)</h6>
+<pre><code class="language-bash">lsof -Pni4 | grep LISTEN | column -t
+</code></pre>
+<h6>List all files opened by a particular command</h6>
+<pre><code class="language-bash">lsof -c "process"
+</code></pre>
+<h6>View user activity per directory</h6>
+<pre><code class="language-bash">lsof -u username -a +D /etc
+</code></pre>
+<h6>Show 10 largest open files</h6>
+<pre><code class="language-bash">lsof / | \
+awk '{ if($7 &gt; 1048576) print $7/1048576 "MB" " " $9 " " $1 }' | \
+sort -n -u | tail | column -t
+</code></pre>
+<h6>Show current working directory of a process</h6>
+<pre><code class="language-bash">lsof -p &lt;PID&gt; | grep cwd
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Ps_(Unix)" target="_blank" rel="noopener noreferrer">ps</a></h5>
+<h6>Show a 4-way scrollable process tree with full details</h6>
+<pre><code class="language-bash">ps awwfux | less -S
+</code></pre>
+<h6>Processes per user counter</h6>
+<pre><code class="language-bash">ps hax -o user | sort | uniq -c | sort -r
+</code></pre>
+<h6>Show all processes by name with main header</h6>
+<pre><code class="language-bash">ps -lfC nginx
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Find_(Unix)" target="_blank" rel="noopener noreferrer">find</a></h5>
+<h6>Find files that have been modified on your system in the past 60 minutes</h6>
+<pre><code class="language-bash">find / -mmin 60 -type f
+</code></pre>
+<h6>Find all files larger than 20M</h6>
+<pre><code class="language-bash">find / -type f -size +20M
+</code></pre>
+<h6>Find duplicate files (based on MD5 hash)</h6>
+<pre><code class="language-bash">find -type f -exec md5sum '{}' ';' | sort | uniq --all-repeated=separate -w 33
+</code></pre>
+<h6>Change permission only for files</h6>
+<pre><code class="language-bash">cd /var/www/site &amp;&amp; find . -type f -exec chmod 766 {} \;
+cd /var/www/site &amp;&amp; find . -type f -exec chmod 664 {} +
+</code></pre>
+<h6>Change permission only for directories</h6>
+<pre><code class="language-bash">cd /var/www/site &amp;&amp; find . -type d -exec chmod g+x {} \;
+cd /var/www/site &amp;&amp; find . -type d -exec chmod g+rwx {} +
+</code></pre>
+<h6>Find files and directories for specific user/group</h6>
+<pre><code class="language-bash"># User:
+find . -user &lt;username&gt; -print
+find /etc -type f -user &lt;username&gt; -name "*.conf"
+
+# Group:
+find /opt -group &lt;group&gt;
+find /etc -type f -group &lt;group&gt; -iname "*.conf"
+</code></pre>
+<h6>Find files and directories for all without specific user/group</h6>
+<pre><code class="language-bash"># User:
+find . \! -user &lt;username&gt; -print
+
+# Group:
+find . \! -group &lt;group&gt;
+</code></pre>
+<h6>Looking for files/directories that only have certain permission</h6>
+<pre><code class="language-bash"># User
+find . -user &lt;username&gt; -perm -u+rw # -rw-r--r--
+find /home -user $(whoami) -perm 777 # -rwxrwxrwx
+
+# Group:
+find /home -type d -group &lt;group&gt; -perm 755 # -rwxr-xr-x
+</code></pre>
+<h6>Delete older files than 60 days</h6>
+<pre><code class="language-bash">find . -type f -mtime +60 -delete
+</code></pre>
+<h6>Recursively remove all empty sub-directories from a directory</h6>
+<pre><code class="language-bash">find . -depth  -type d  -empty -exec rmdir {} \;
+</code></pre>
+<h6>How to find all hard links to a file</h6>
+<pre><code class="language-bash">find &lt;/path/to/dir&gt; -xdev -samefile filename
+</code></pre>
+<h6>Recursively find the latest modified files</h6>
+<pre><code class="language-bash">find . -type f -exec stat --format '%Y :%y %n' "{}" \; | sort -nr | cut -d: -f2- | head
+</code></pre>
+<h6>Recursively find/replace of a string with sed</h6>
+<pre><code class="language-bash">find . -not -path '*/\.git*' -type f -print0 | xargs -0 sed -i 's/foo/bar/g'
+</code></pre>
+<h6>Recursively find/replace of a string in directories and file names</h6>
+<pre><code class="language-bash">find . -depth -name '*test*' -execdir bash -c 'mv -v "$1" "${1//foo/bar}"' _ {} \;
+</code></pre>
+<h6>Recursively find suid executables</h6>
+<pre><code class="language-bash">find / \( -perm -4000 -o -perm -2000 \) -type f -exec ls -la {} \;
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Top_(software)" target="_blank" rel="noopener noreferrer">top</a></h5>
+<h6>Use top to monitor only all processes with the specific string</h6>
+<pre><code class="language-bash">top -p $(pgrep -d , &lt;str&gt;)
+</code></pre>
+<ul>
+<li><code>&lt;str&gt;</code> - process containing string (eg. nginx, worker)</li>
+</ul>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Vmstat" target="_blank" rel="noopener noreferrer">vmstat</a></h5>
+<h6>Show current system utilization (fields in kilobytes)</h6>
+<pre><code class="language-bash">vmstat 2 20 -t -w
+</code></pre>
+<ul>
+<li><code>2</code> - number of times with a defined time interval (delay)</li>
+<li><code>20</code> - each execution of the command (count)</li>
+<li><code>-t</code> - show timestamp</li>
+<li><code>-w</code> - wide output</li>
+<li><code>-S M</code> - output of the fields in megabytes instead of kilobytes</li>
+</ul>
+<h6>Show current system utilization will get refreshed every 5 seconds</h6>
+<pre><code class="language-bash">vmstat 5 -w
+</code></pre>
+<h6>Display report a summary of disk operations</h6>
+<pre><code class="language-bash">vmstat -D
+</code></pre>
+<h6>Display report of event counters and memory stats</h6>
+<pre><code class="language-bash">vmstat -s
+</code></pre>
+<h6>Display report about kernel objects stored in slab layer cache</h6>
+<pre><code class="language-bash">vmstat -m
+</code></pre>
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Iostat" target="_blank" rel="noopener noreferrer">iostat</a></h5>
+<h6>Show information about the CPU usage, and I/O statistics about all the partitions</h6>
+<pre><code class="language-bash">iostat 2 10 -t -m
+</code></pre>
+<ul>
+<li><code>2</code> - number of times with a defined time interval (delay)</li>
+<li><code>10</code> - each execution of the command (count)</li>
+<li><code>-t</code> - show timestamp</li>
+<li><code>-m</code> - fields in megabytes (<code>-k</code> - in kilobytes, default)</li>
+</ul>
+<h6>Show information only about the CPU utilization</h6>
+<pre><code class="language-bash">iostat 2 10 -t -m -c
+</code></pre>
+<h6>Show information only about the disk utilization</h6>
+<pre><code class="language-bash">iostat 2 10 -t -m -d
+</code></pre>
+<h6>Show information only about the LVM utilization</h6>
+<pre><code class="language-bash">iostat -N
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Strace" target="_blank" rel="noopener noreferrer">strace</a></h5>
+<h6>Track with child processes</h6>
+<pre><code class="language-bash"># 1)
+strace -f -p $(pidof glusterfsd)
+
+# 2)
+strace -f $(pidof php-fpm | sed 's/\([0-9]*\)/\-p \1/g')
+</code></pre>
+<h6>Track process with 30 seconds limit</h6>
+<pre><code class="language-bash">timeout 30 strace $(&lt; /var/run/zabbix/zabbix_agentd.pid)
+</code></pre>
+<h6>Track processes and redirect output to a file</h6>
+<pre><code class="language-bash">ps auxw | grep '[a]pache' | awk '{print " -p " $2}' | \
+xargs strace -o /tmp/strace-apache-proc.out
+</code></pre>
+<h6>Track with print time spent in each syscall and limit length of print strings</h6>
+<pre><code class="language-bash">ps auxw | grep '[i]init_policy' | awk '{print " -p " $2}' | \
+xargs strace -f -e trace=network -T -s 10000
+</code></pre>
+<h6>Track the open request of a network port</h6>
+<pre><code class="language-bash">strace -f -e trace=bind nc -l 80
+</code></pre>
+<h6>Track the open request of a network port (show TCP/UDP)</h6>
+<pre><code class="language-bash">strace -f -e trace=network nc -lu 80
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Kill_(command)" target="_blank" rel="noopener noreferrer">kill</a></h5>
+<h6>Kill a process running on port</h6>
+<pre><code class="language-bash">kill -9 $(lsof -i :&lt;port&gt; | awk '{l=$2} END {print l}')
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Diff" target="_blank" rel="noopener noreferrer">diff</a></h5>
+<h6>Compare two directory trees</h6>
+<pre><code class="language-bash">diff &lt;(cd directory1 &amp;&amp; find | sort) &lt;(cd directory2 &amp;&amp; find | sort)
+</code></pre>
+<h6>Compare output of two commands</h6>
+<pre><code class="language-bash">diff &lt;(cat /etc/passwd) &lt;(cut -f2 /etc/passwd)
+</code></pre>
+<hr />
+<h5>Tool: <a href="http://vimdoc.sourceforge.net/htmldoc/diff.html" target="_blank" rel="noopener noreferrer">vimdiff</a></h5>
+<h6>Highlight the exact differences, based on characters and words</h6>
+<pre><code class="language-bash">vimdiff file1 file2
+</code></pre>
+<h6>Compare two JSON files</h6>
+<pre><code class="language-bash">vimdiff &lt;(jq -S . A.json) &lt;(jq -S . B.json)
+</code></pre>
+<h6>Compare Hex dump</h6>
+<pre><code class="language-bash">d(){ vimdiff &lt;(f $1) &lt;(f $2);};f(){ hexdump -C $1 | cut -d' ' -f3- | tr -s ' ';}; d ~/bin1 ~/bin2
+</code></pre>
+<h6>diffchar</h6>
+<p>Save <a href="https://raw.githubusercontent.com/vim-scripts/diffchar.vim/master/plugin/diffchar.vim" target="_blank" rel="noopener noreferrer">diffchar</a> @ <code>~/.vim/plugins</code></p>
+<p>Click <code>F7</code> to switch between diff modes</p>
+<p>Usefull <code>vimdiff</code> commands:</p>
+<ul>
+<li><code>qa</code> to exit all windows</li>
+<li><code>:vertical resize 70</code> to resize window</li>
+<li>set window width <code>Ctrl+W [N columns]+(Shift+)&lt;\&gt;</code></li>
+</ul>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Tail_(Unix)" target="_blank" rel="noopener noreferrer">tail</a></h5>
+<h6>Annotate tail -f with timestamps</h6>
+<pre><code class="language-bash">tail -f file | while read ; do echo "$(date +%T.%N) $REPLY" ; done
+</code></pre>
+<h6>Analyse an Apache access log for the most common IP addresses</h6>
+<pre><code class="language-bash">tail -10000 access_log | awk '{print $1}' | sort | uniq -c | sort -n | tail
+</code></pre>
+<h6>Analyse web server log and show only 5xx http codes</h6>
+<pre><code class="language-bash">tail -n 100 -f /path/to/logfile | grep "HTTP/[1-2].[0-1]\" [5]"
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Tar_(computing)" target="_blank" rel="noopener noreferrer">tar</a></h5>
+<h6>System backup with exclude specific directories</h6>
+<pre><code class="language-bash">cd /
+tar -czvpf /mnt/system$(date +%d%m%Y%s).tgz --directory=/ \
+--exclude=proc/* --exclude=sys/* --exclude=dev/* --exclude=mnt/* .
+</code></pre>
+<h6>System backup with exclude specific directories (pigz)</h6>
+<pre><code class="language-bash">cd /
+tar cvpf /backup/snapshot-$(date +%d%m%Y%s).tgz --directory=/ \
+--exclude=proc/* --exclude=sys/* --exclude=dev/* \
+--exclude=mnt/* --exclude=tmp/* --use-compress-program=pigz .
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Dump_(program)" target="_blank" rel="noopener noreferrer">dump</a></h5>
+<h6>System backup to file</h6>
+<pre><code class="language-bash">dump -y -u -f /backup/system$(date +%d%m%Y%s).lzo /
+</code></pre>
+<h6>Restore system from lzo file</h6>
+<pre><code class="language-bash">cd /
+restore -rf /backup/system$(date +%d%m%Y%s).lzo
+</code></pre>
+<hr />
+<h5>Tool: <a href="http://cpulimit.sourceforge.net/" target="_blank" rel="noopener noreferrer">cpulimit</a></h5>
+<h6>Limit the cpu usage of a process</h6>
+<pre><code class="language-bash">cpulimit -p pid -l 50
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://www.cyberciti.biz/faq/unix-linux-pwdx-command-examples-usage-syntax/" target="_blank" rel="noopener noreferrer">pwdx</a></h5>
+<h6>Show current working directory of a process</h6>
+<pre><code class="language-bash">pwdx &lt;pid&gt;
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://www.cyberciti.biz/faq/taskset-cpu-affinity-command/" target="_blank" rel="noopener noreferrer">taskset</a></h5>
+<h6>Start a command on only one CPU core</h6>
+<pre><code class="language-bash">taskset -c 0 &lt;command&gt;
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Tr_(Unix)" target="_blank" rel="noopener noreferrer">tr</a></h5>
+<h6>Show directories in the PATH, one per line</h6>
+<pre><code class="language-bash">tr : '\n' &lt;&lt;&lt;$PATH
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Chmod" target="_blank" rel="noopener noreferrer">chmod</a></h5>
+<h6>Remove executable bit from all files in the current directory</h6>
+<pre><code class="language-bash">chmod -R -x+X *
+</code></pre>
+<h6>Restore permission for /bin/chmod</h6>
+<pre><code class="language-bash"># 1:
+cp /bin/ls chmod.01
+cp /bin/chmod chmod.01
+./chmod.01 700 file
+
+# 2:
+/bin/busybox chmod 0700 /bin/chmod
+
+# 3:
+setfacl --set u::rwx,g::---,o::--- /bin/chmod
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Who_(Unix)" target="_blank" rel="noopener noreferrer">who</a></h5>
+<h6>Find last reboot time</h6>
+<pre><code class="language-bash">who -b
+</code></pre>
+<h6>Detect a user sudo-su'd into the current shell</h6>
+<pre><code class="language-bash">[[ $(who -m | awk '{ print $1 }') == $(whoami) ]] || echo "You are su-ed to $(whoami)"
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://www.howtoforge.com/linux-last-command/" target="_blank" rel="noopener noreferrer">last</a></h5>
+<h6>Was the last reboot a panic?</h6>
+<pre><code class="language-bash">(last -x -f $(ls -1t /var/log/wtmp* | head -2 | tail -1); last -x -f /var/log/wtmp) | \
+grep -A1 reboot | head -2 | grep -q shutdown &amp;&amp; echo "Expected reboot" || echo "Panic reboot"
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/GNU_Screen" target="_blank" rel="noopener noreferrer">screen</a></h5>
+<h6>Start screen in detached mode</h6>
+<pre><code class="language-bash">screen -d -m &lt;command&gt;
+</code></pre>
+<h6>Attach to an existing screen session</h6>
+<pre><code class="language-bash">screen -r -d &lt;pid&gt;
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Script_(Unix)" target="_blank" rel="noopener noreferrer">script</a></h5>
+<h6>Record and replay terminal session</h6>
+<pre><code class="language-bash">### Record session
+# 1)
+script -t 2&gt;~/session.time -a ~/session.log
+
+# 2)
+script --timing=session.time session.log
+
+### Replay session
+scriptreplay --timing=session.time session.log
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/GNU_Screen" target="_blank" rel="noopener noreferrer">du</a></h5>
+<h6>Show 20 biggest directories with 'K M G'</h6>
+<pre><code class="language-bash">du | \
+sort -r -n | \
+awk '{split("K M G",v); s=1; while($1&gt;1024){$1/=1024; s++} print int($1)" "v[s]"\t"$2}' | \
+head -n 20
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/GNU_Screen" target="_blank" rel="noopener noreferrer">inotifywait</a></h5>
+<h6>Init tool everytime a file in a directory is modified</h6>
+<pre><code class="language-bash">while true ; do inotifywait -r -e MODIFY dir/ &amp;&amp; ls dir/ ; done;
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://www.openssl.org/" target="_blank" rel="noopener noreferrer">openssl</a></h5>
+<h6>Testing connection to the remote host</h6>
+<pre><code class="language-bash">echo | openssl s_client -connect google.com:443 -showcerts
+</code></pre>
+<h6>Testing connection to the remote host (debug mode)</h6>
+<pre><code class="language-bash">echo | openssl s_client -connect google.com:443 -showcerts -tlsextdebug -status
+</code></pre>
+<h6>Testing connection to the remote host (with SNI support)</h6>
+<pre><code class="language-bash">echo | openssl s_client -showcerts -servername google.com -connect google.com:443
+</code></pre>
+<h6>Testing connection to the remote host with specific ssl version</h6>
+<pre><code class="language-bash">openssl s_client -tls1_2 -connect google.com:443
+</code></pre>
+<h6>Testing connection to the remote host with specific ssl cipher</h6>
+<pre><code class="language-bash">openssl s_client -cipher 'AES128-SHA' -connect google.com:443
+</code></pre>
+<h6>Verify 0-RTT</h6>
+<pre><code class="language-bash">_host="example.com"
+
+cat &gt; req.in &lt;&lt; __EOF__
+HEAD / HTTP/1.1
+Host: $_host
+Connection: close
+__EOF__
+
+openssl s_client -connect ${_host}:443 -tls1_3 -sess_out session.pem -ign_eof &lt; req.in
+openssl s_client -connect ${_host}:443 -tls1_3 -sess_in session.pem -early_data req.in
+</code></pre>
+<h6>Generate private key without passphrase</h6>
+<pre><code class="language-bash"># _len: 2048, 4096
+( _fd="private.key" ; _len="2048" ; \
+openssl genrsa -out ${_fd} ${_len} )
+</code></pre>
+<h6>Generate private key with passphrase</h6>
+<pre><code class="language-bash"># _ciph: aes128, aes256
+# _len: 2048, 4096
+( _ciph="aes128" ; _fd="private.key" ; _len="2048" ; \
+openssl genrsa -${_ciph} -out ${_fd} ${_len} )
+</code></pre>
+<h6>Remove passphrase from private key</h6>
+<pre><code class="language-bash">( _fd="private.key" ; _fd_unp="private_unp.key" ; \
+openssl rsa -in ${_fd} -out ${_fd_unp} )
+</code></pre>
+<h6>Encrypt existing private key with a passphrase</h6>
+<pre><code class="language-bash"># _ciph: aes128, aes256
+( _ciph="aes128" ; _fd="private.key" ; _fd_pass="private_pass.key" ; \
+openssl rsa -${_ciph} -in ${_fd} -out ${_fd_pass}
+</code></pre>
+<h6>Check private key</h6>
+<pre><code class="language-bash">( _fd="private.key" ; \
+openssl rsa -check -in ${_fd} )
+</code></pre>
+<h6>Get public key from private key</h6>
+<pre><code class="language-bash">( _fd="private.key" ; _fd_pub="public.key" ; \
+openssl rsa -pubout -in ${_fd} -out ${_fd_pub} )
+</code></pre>
+<h6>Generate private key and CSR</h6>
+<pre><code class="language-bash">( _fd="private.key" ; _fd_csr="request.csr" ; _len="2048" ; \
+openssl req -out ${_fd_csr} -new -newkey rsa:${_len} -nodes -keyout ${_fd} )
+</code></pre>
+<h6>Generate CSR</h6>
+<pre><code class="language-bash">( _fd="private.key" ; _fd_csr="request.csr" ; \
+openssl req -out ${_fd_csr} -new -key ${_fd} )
+</code></pre>
+<h6>Generate CSR (metadata from existing certificate)</h6>
+<blockquote>
+<p>Where <code>private.key</code> is the existing private key. As you can see you do not generate this CSR from your certificate (public key). Also you do not generate the "same" CSR, just a new one to request a new certificate.</p>
+</blockquote>
+<pre><code class="language-bash">( _fd="private.key" ; _fd_csr="request.csr" ; _fd_crt="cert.crt" ; \
+openssl x509 -x509toreq -in ${_fd_crt} -out ${_fd_csr} -signkey ${_fd} )
+</code></pre>
+<h6>Generate CSR with -config param</h6>
+<pre><code class="language-bash">( _fd="private.key" ; _fd_csr="request.csr" ; \
+openssl req -new -sha256 -key ${_fd} -out ${_fd_csr} \
+-config &lt;(
+cat &lt;&lt; __EOF__
+[req]
+default_bits        = 2048
+default_md          = sha256
+prompt              = no
+distinguished_name  = dn
+req_extensions      = req_ext
+
+[ dn ]
+C   = "&lt;two-letter ISO abbreviation for your country&gt;"
+ST  = "&lt;state or province where your organisation is legally located&gt;"
+L   = "&lt;city where your organisation is legally located&gt;"
+O   = "&lt;legal name of your organisation&gt;"
+OU  = "&lt;section of the organisation&gt;"
+CN  = "&lt;fully qualified domain name&gt;"
+
+[ req_ext ]
+subjectAltName = @alt_names
+
+[ alt_names ]
+DNS.1 = &lt;fully qualified domain name&gt;
+DNS.2 = &lt;next domain&gt;
+DNS.3 = &lt;next domain&gt;
+__EOF__
+))
+</code></pre>
+<p>Other values in <code>[ dn ]</code>:</p>
+<pre><code>countryName            = "DE"                     # C=
+stateOrProvinceName    = "Hessen"                 # ST=
+localityName           = "Keller"                 # L=
+postalCode             = "424242"                 # L/postalcode=
+postalAddress          = "Keller"                 # L/postaladdress=
+streetAddress          = "Crater 1621"            # L/street=
+organizationName       = "apfelboymschule"        # O=
+organizationalUnitName = "IT Department"          # OU=
+commonName             = "example.com"            # CN=
+emailAddress           = "webmaster@example.com"  # CN/emailAddress=
+</code></pre>
+<p>Example of <code>oids</code> (you'll probably also have to make OpenSSL know about the new fields required for EV by adding the following under <code>[new_oids]</code>):</p>
+<pre><code>[req]
+...
+oid_section         = new_oids
+
+[ new_oids ]
+postalCode = 2.5.4.17
+streetAddress = 2.5.4.9
+</code></pre>
+<p>Full example:</p>
+<pre><code class="language-bash">( _fd="private.key" ; _fd_csr="request.csr" ; \
+openssl req -new -sha256 -key ${_fd} -out ${_fd_csr} \
+-config &lt;(
+cat &lt;&lt; __EOF__
+[req]
+default_bits        = 2048
+default_md          = sha256
+prompt              = no
+distinguished_name  = dn
+req_extensions      = req_ext
+oid_section         = new_oids
+
+[ new_oids ]
+serialNumber = 2.5.4.5
+streetAddress = 2.5.4.9
+postalCode = 2.5.4.17
+businessCategory = 2.5.4.15
+
+[ dn ]
+serialNumber=00001111
+businessCategory=Private Organization
+jurisdictionC=DE
+C=DE
+ST=Hessen
+L=Keller
+postalCode=424242
+streetAddress=Crater 1621
+O=AV Company
+OU=IT
+CN=example.com
+
+[ req_ext ]
+subjectAltName = @alt_names
+
+[ alt_names ]
+DNS.1 = example.com
+__EOF__
+))
+</code></pre>
+<p>For more information please look at these great explanations:</p>
+<ul>
+<li><a href="https://tools.ietf.org/html/rfc5280" target="_blank" rel="noopener noreferrer">RFC 5280</a></li>
+<li><a href="https://apfelboymchen.net/gnu/notes/openssl%20multidomain%20with%20config%20files.html" target="_blank" rel="noopener noreferrer">How to create multidomain certificates using config files</a></li>
+<li><a href="https://gist.github.com/romainnorberg/464758a6620228b977212a3cf20c3e08" target="_blank" rel="noopener noreferrer">Generate a multi domains certificate using config files</a></li>
+<li><a href="https://expeditedsecurity.com/blog/openssl-csr-command/" target="_blank" rel="noopener noreferrer">Your OpenSSL CSR command is out of date</a></li>
+<li><a href="https://www.tbs-certificats.com/openssl-dem-server-cert.cnf" target="_blank" rel="noopener noreferrer">OpenSSL example configuration file</a></li>
+<li><a href="https://www.alvestrand.no/objectid/" target="_blank" rel="noopener noreferrer">Object Identifiers (OIDs)</a></li>
+<li><a href="https://github.com/openssl/openssl/blob/master/crypto/objects/objects.txt" target="_blank" rel="noopener noreferrer">openssl objects.txt</a></li>
+</ul>
+<h6>List available EC curves</h6>
+<pre><code class="language-bash">openssl ecparam -list_curves
+</code></pre>
+<h6>Print ECDSA private and public keys</h6>
+<pre><code class="language-bash">( _fd="private.key" ; \
+openssl ec -in ${_fd} -noout -text )
+
+# For x25519 only extracting public key
+( _fd="private.key" ; _fd_pub="public.key" ; \
+openssl pkey -in ${_fd} -pubout -out ${_fd_pub} )
+</code></pre>
+<h6>Generate ECDSA private key</h6>
+<pre><code class="language-bash"># _curve: prime256v1, secp521r1, secp384r1
+( _fd="private.key" ; _curve="prime256v1" ; \
+openssl ecparam -out ${_fd} -name ${_curve} -genkey )
+
+# _curve: X25519
+( _fd="private.key" ; _curve="x25519" ; \
+openssl genpkey -algorithm ${_curve} -out ${_fd} )
+</code></pre>
+<h6>Generate private key and CSR (ECC)</h6>
+<pre><code class="language-bash"># _curve: prime256v1, secp521r1, secp384r1
+( _fd="domain.com.key" ; _fd_csr="domain.com.csr" ; _curve="prime256v1" ; \
+openssl ecparam -out ${_fd} -name ${_curve} -genkey ; \
+openssl req -new -key ${_fd} -out ${_fd_csr} -sha256 )
+</code></pre>
+<h6>Generate self-signed certificate</h6>
+<pre><code class="language-bash"># _len: 2048, 4096
+( _fd="domain.key" ; _fd_out="domain.crt" ; _len="2048" ; _days="365" ; \
+openssl req -newkey rsa:${_len} -nodes \
+-keyout ${_fd} -x509 -days ${_days} -out ${_fd_out} )
+</code></pre>
+<h6>Generate self-signed certificate from existing private key</h6>
+<pre><code class="language-bash"># _len: 2048, 4096
+( _fd="domain.key" ; _fd_out="domain.crt" ; _days="365" ; \
+openssl req -key ${_fd} -nodes \
+-x509 -days ${_days} -out ${_fd_out} )
+</code></pre>
+<h6>Generate self-signed certificate from existing private key and csr</h6>
+<pre><code class="language-bash"># _len: 2048, 4096
+( _fd="domain.key" ; _fd_csr="domain.csr" ; _fd_out="domain.crt" ; _days="365" ; \
+openssl x509 -signkey ${_fd} -nodes \
+-in ${_fd_csr} -req -days ${_days} -out ${_fd_out} )
+</code></pre>
+<h6>Generate DH public parameters</h6>
+<pre><code class="language-bash">( _dh_size="2048" ; \
+openssl dhparam -out /etc/nginx/ssl/dhparam_${_dh_size}.pem "$_dh_size" )
+</code></pre>
+<h6>Display DH public parameters</h6>
+<pre><code class="language-bash">openssl pkeyparam -in dhparam.pem -text
+</code></pre>
+<h6>Extract private key from pfx</h6>
+<pre><code class="language-bash">( _fd_pfx="cert.pfx" ; _fd_key="key.pem" ; \
+openssl pkcs12 -in ${_fd_pfx} -nocerts -nodes -out ${_fd_key} )
+</code></pre>
+<h6>Extract private key and certs from pfx</h6>
+<pre><code class="language-bash">( _fd_pfx="cert.pfx" ; _fd_pem="key_certs.pem" ; \
+openssl pkcs12 -in ${_fd_pfx} -nodes -out ${_fd_pem} )
+</code></pre>
+<h6>Extract certs from p7b</h6>
+<pre><code class="language-bash"># PKCS#7 file doesn't include private keys.
+( _fd_p7b="cert.p7b" ; _fd_pem="cert.pem" ; \
+openssl pkcs7 -inform DER -outform PEM -in ${_fd_p7b} -print_certs &gt; ${_fd_pem})
+# or:
+openssl pkcs7 -print_certs -in -in ${_fd_p7b} -out ${_fd_pem})
+</code></pre>
+<h6>Convert DER to PEM</h6>
+<pre><code class="language-bash">( _fd_der="cert.crt" ; _fd_pem="cert.pem" ; \
+openssl x509 -in ${_fd_der} -inform der -outform pem -out ${_fd_pem} )
+</code></pre>
+<h6>Convert PEM to DER</h6>
+<pre><code class="language-bash">( _fd_der="cert.crt" ; _fd_pem="cert.pem" ; \
+openssl x509 -in ${_fd_pem} -outform der -out ${_fd_der} )
+</code></pre>
+<h6>Verification of the private key</h6>
+<pre><code class="language-bash">( _fd="private.key" ; \
+openssl rsa -noout -text -in ${_fd} )
+</code></pre>
+<h6>Verification of the public key</h6>
+<pre><code class="language-bash"># 1)
+( _fd="public.key" ; \
+openssl pkey -noout -text -pubin -in ${_fd} )
+
+# 2)
+( _fd="private.key" ; \
+openssl rsa -inform PEM -noout -in ${_fd} &amp;&gt; /dev/null ; \
+if [ $? = 0 ] ; then echo -en "OK\n" ; fi )
+</code></pre>
+<h6>Verification of the certificate</h6>
+<pre><code class="language-bash">( _fd="certificate.crt" ; # format: pem, cer, crt \
+openssl x509 -noout -text -in ${_fd} )
+</code></pre>
+<h6>Verification of the CSR</h6>
+<pre><code class="language-bash">( _fd_csr="request.csr" ; \
+openssl req -text -noout -in ${_fd_csr} )
+</code></pre>
+<h6>Check the private key and the certificate are match</h6>
+<pre><code class="language-bash">(openssl rsa -noout -modulus -in private.key | openssl md5 ; \
+openssl x509 -noout -modulus -in certificate.crt | openssl md5) | uniq
+</code></pre>
+<h6>Check the private key and the CSR are match</h6>
+<pre><code class="language-bash">(openssl rsa -noout -modulus -in private.key | openssl md5 ; \
+openssl req -noout -modulus -in request.csr | openssl md5) | uniq
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://wiki.archlinux.org/index.php/Securely_wipe_disk" target="_blank" rel="noopener noreferrer">secure-delete</a></h5>
+<h6>Secure delete with shred</h6>
+<pre><code class="language-bash">shred -vfuz -n 10 file
+shred --verbose --random-source=/dev/urandom -n 1 /dev/sda
+</code></pre>
+<h6>Secure delete with scrub</h6>
+<pre><code class="language-bash">scrub -p dod /dev/sda
+scrub -p dod -r file
+</code></pre>
+<h6>Secure delete with badblocks</h6>
+<pre><code class="language-bash">badblocks -s -w -t random -v /dev/sda
+badblocks -c 10240 -s -w -t random -v /dev/sda
+</code></pre>
+<h6>Secure delete with secure-delete</h6>
+<pre><code class="language-bash">srm -vz /tmp/file
+sfill -vz /local
+sdmem -v
+swapoff /dev/sda5 &amp;&amp; sswap -vz /dev/sda5
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Dd_(Unix)" target="_blank" rel="noopener noreferrer">dd</a></h5>
+<h6>Show dd status every so often</h6>
+<pre><code class="language-bash">dd &lt;dd_params&gt; status=progress
+watch --interval 5 killall -USR1 dd
+</code></pre>
+<h6>Redirect output to a file with dd</h6>
+<pre><code class="language-bash">echo "string" | dd of=filename
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://www.gnupg.org/" target="_blank" rel="noopener noreferrer">gpg</a></h5>
+<h6>Export public key</h6>
+<pre><code class="language-bash">gpg --export --armor "&lt;username&gt;" &gt; username.pkey
+</code></pre>
+<ul>
+<li><code>--export</code> - export all keys from all keyrings or specific key</li>
+<li><code>-a|--armor</code> - create ASCII armored output</li>
+</ul>
+<h6>Encrypt file</h6>
+<pre><code class="language-bash">gpg -e -r "&lt;username&gt;" dump.sql
+</code></pre>
+<ul>
+<li><code>-e|--encrypt</code> - encrypt data</li>
+<li><code>-r|--recipient</code> - encrypt for specific </li>
+</ul>
+<h6>Decrypt file</h6>
+<pre><code class="language-bash">gpg -o dump.sql -d dump.sql.gpg
+</code></pre>
+<ul>
+<li><code>-o|--output</code> - use as output file</li>
+<li><code>-d|--decrypt</code> - decrypt data (default)</li>
+</ul>
+<h6>Search recipient</h6>
+<pre><code class="language-bash">gpg --keyserver hkp://keyserver.ubuntu.com --search-keys "&lt;username&gt;"
+</code></pre>
+<ul>
+<li><code>--keyserver</code> - set specific key server</li>
+<li><code>--search-keys</code> - search for keys on a key server</li>
+</ul>
+<h6>List all of the packets in an encrypted file</h6>
+<pre><code class="language-bash">gpg --batch --list-packets archive.gpg
+gpg2 --batch --list-packets archive.gpg
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://github.com/trimstray/the-book-of-secret-knowledge#tool-system-other" target="_blank" rel="noopener noreferrer">system-other</a></h5>
+<h6>Reboot system from init</h6>
+<pre><code class="language-bash">exec /sbin/init 6
+</code></pre>
+<h6>Init system from single user mode</h6>
+<pre><code class="language-bash">exec /sbin/init
+</code></pre>
+<h6>Show current working directory of a process</h6>
+<pre><code class="language-bash">readlink -f /proc/&lt;PID&gt;/cwd
+</code></pre>
+<h6>Show actual pathname of the executed command</h6>
+<pre><code class="language-bash">readlink -f /proc/&lt;PID&gt;/exe
+</code></pre>
+<h5>Tool: <a href="https://curl.haxx.se/" target="_blank" rel="noopener noreferrer">curl</a></h5>
+<pre><code class="language-bash">curl -Iks https://www.google.com
+</code></pre>
+<ul>
+<li><code>-I</code> - show response headers only</li>
+<li><code>-k</code> - insecure connection when using ssl</li>
+<li><code>-s</code> - silent mode (not display body)</li>
+</ul>
+<pre><code class="language-bash">curl -Iks --location -X GET -A "x-agent" https://www.google.com
+</code></pre>
+<ul>
+<li><code>--location</code> - follow redirects</li>
+<li><code>-X</code> - set method</li>
+<li><code>-A</code> - set user-agent</li>
+</ul>
+<pre><code class="language-bash">curl -Iks --location -X GET -A "x-agent" --proxy http://127.0.0.1:16379 https://www.google.com
+</code></pre>
+<ul>
+<li><code>--proxy [socks5://|http://]</code> - set proxy server</li>
+</ul>
+<pre><code class="language-bash">curl -o file.pdf -C - https://example.com/Aiju2goo0Ja2.pdf
+</code></pre>
+<ul>
+<li><code>-o</code> - write output to file</li>
+<li><code>-C</code> - resume the transfer</li>
+</ul>
+<h6>Find your external IP address (external services)</h6>
+<pre><code class="language-bash">curl ipinfo.io
+curl ipinfo.io/ip
+curl icanhazip.com
+curl ifconfig.me/ip ; echo
+</code></pre>
+<h6>Repeat URL request</h6>
+<pre><code class="language-bash"># URL sequence substitution with a dummy query string:
+curl -ks https://example.com/?[1-20]
+
+# With shell 'for' loop:
+for i in {1..20} ; do curl -ks https://example.com/ ; done
+</code></pre>
+<h6>Check DNS and HTTP trace with headers for specific domains</h6>
+<pre><code class="language-bash">### Set domains and external dns servers.
+_domain_list=(google.com) ; _dns_list=("8.8.8.8" "1.1.1.1")
+
+for _domain in "${_domain_list[@]}" ; do
+
+  printf '=%.0s' {1..48}
+
+  echo
+
+  printf "[\\e[1;32m+\\e[m] resolve: %s\\n" "$_domain"
+
+  for _dns in "${_dns_list[@]}" ; do
+
+    # Resolve domain.
+    host "${_domain}" "${_dns}"
+
+    echo
+
+  done
+
+  for _proto in http https ; do
+
+    printf "[\\e[1;32m+\\e[m] trace + headers: %s://%s\\n" "$_proto" "$_domain"
+
+    # Get trace and http headers.
+    curl -Iks -A "x-agent" --location "${_proto}://${_domain}"
+
+    echo
+
+  done
+
+done
+
+unset _domain_list _dns_list
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://httpie.org/" target="_blank" rel="noopener noreferrer">httpie</a></h5>
+<pre><code class="language-bash">http -p Hh https://www.google.com
+</code></pre>
+<ul>
+<li><code>-p</code> - print request and response headers<ul>
+<li><code>H</code> - request headers</li>
+<li><code>B</code> - request body</li>
+<li><code>h</code> - response headers</li>
+<li><code>b</code> - response body</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-bash">http -p Hh https://www.google.com --follow --verify no
+</code></pre>
+<ul>
+<li><code>-F, --follow</code> - follow redirects</li>
+<li><code>--verify no</code> - skip SSL verification</li>
+</ul>
+<pre><code class="language-bash">http -p Hh https://www.google.com --follow --verify no \
+--proxy http:http://127.0.0.1:16379
+</code></pre>
+<ul>
+<li><code>--proxy [http:]</code> - set proxy server</li>
+</ul>
+<h5>Tool: <a href="https://www.openssh.com/" target="_blank" rel="noopener noreferrer">ssh</a></h5>
+<h6>Escape Sequence</h6>
+<pre><code># Supported escape sequences:
+~.  - terminate connection (and any multiplexed sessions)
+~B  - send a BREAK to the remote system
+~C  - open a command line
+~R  - Request rekey (SSH protocol 2 only)
+~^Z - suspend ssh
+~#  - list forwarded connections
+~&amp;  - background ssh (when waiting for connections to terminate)
+~?  - this message
+~~  - send the escape character by typing it twice
+</code></pre>
+<h6>Compare a remote file with a local file</h6>
+<pre><code class="language-bash">ssh user@host cat /path/to/remotefile | diff /path/to/localfile -
+</code></pre>
+<h6>SSH connection through host in the middle</h6>
+<pre><code class="language-bash">ssh -t reachable_host ssh unreachable_host
+</code></pre>
+<h6>Run command over SSH on remote host</h6>
+<pre><code class="language-bash">cat &gt; cmd.txt &lt;&lt; __EOF__
+cat /etc/hosts
+__EOF__
+
+ssh host -l user $(&lt;cmd.txt)
+</code></pre>
+<h6>Get public key from private key</h6>
+<pre><code class="language-bash">ssh-keygen -y -f ~/.ssh/id_rsa
+</code></pre>
+<h6>Get all fingerprints</h6>
+<pre><code class="language-bash">ssh-keygen -l -f .ssh/known_hosts
+</code></pre>
+<h6>SSH authentication with user password</h6>
+<pre><code class="language-bash">ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no user@remote_host
+</code></pre>
+<h6>SSH authentication with publickey</h6>
+<pre><code class="language-bash">ssh -o PreferredAuthentications=publickey -o PubkeyAuthentication=yes -i id_rsa user@remote_host
+</code></pre>
+<h6>Simple recording SSH session</h6>
+<pre><code class="language-bash">function _ssh_sesslog() {
+
+  _sesdir="&lt;path/to/session/logs&gt;"
+
+  mkdir -p "${_sesdir}" &amp;&amp; \
+  ssh $@ 2&gt;&amp;1 | tee -a "${_sesdir}/$(date +%Y%m%d).log"
+
+}
+
+# Alias:
+alias ssh='_ssh_sesslog'
+</code></pre>
+<h6>Using Keychain for SSH logins</h6>
+<pre><code class="language-bash">### Delete all of ssh-agent's keys.
+function _scl() {
+
+  /usr/bin/keychain --clear
+
+}
+
+### Add key to keychain.
+function _scg() {
+
+  /usr/bin/keychain /path/to/private-key
+  source "$HOME/.keychain/$HOSTNAME-sh"
+
+}
+</code></pre>
+<h6>SSH login without processing any login scripts</h6>
+<pre><code class="language-bash">ssh -tt user@host bash
+</code></pre>
+<h6>SSH local port forwarding</h6>
+<p>Example 1:</p>
+<pre><code class="language-bash"># Forwarding our local 2250 port to nmap.org:443 from localhost through localhost
+host1&gt; ssh -L 2250:nmap.org:443 localhost
+
+# Connect to the service:
+host1&gt; curl -Iks --location -X GET https://localhost:2250
+</code></pre>
+<p>Example 2:</p>
+<pre><code class="language-bash"># Forwarding our local 9051 port to db.d.x:5432 from localhost through node.d.y
+host1&gt; ssh -nNT -L 9051:db.d.x:5432 node.d.y
+
+# Connect to the service:
+host1&gt; psql -U db_user -d db_dev -p 9051 -h localhost
+</code></pre>
+<ul>
+<li><code>-n</code> - redirects stdin from <code>/dev/null</code></li>
+<li><code>-N</code> - do not execute a remote command</li>
+<li><code>-T</code> - disable pseudo-terminal allocation</li>
+</ul>
+<h6>SSH remote port forwarding</h6>
+<pre><code class="language-bash"># Forwarding our local 9051 port to db.d.x:5432 from host2 through node.d.y
+host1&gt; ssh -nNT -R 9051:db.d.x:5432 node.d.y
+
+# Connect to the service:
+host2&gt; psql -U postgres -d postgres -p 8000 -h localhost
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://www.tldp.org/LDP/abs/html/devref1.html" target="_blank" rel="noopener noreferrer">linux-dev</a></h5>
+<h6>Testing remote connection to port</h6>
+<pre><code class="language-bash">timeout 1 bash -c "&lt;/dev/&lt;proto&gt;/&lt;host&gt;/&lt;port&gt;" &gt;/dev/null 2&gt;&amp;1 ; echo $?
+</code></pre>
+<ul>
+<li><code>&lt;proto</code> - set protocol (tcp/udp)</li>
+<li><code>&lt;host&gt;</code> - set remote host</li>
+<li><code>&lt;port&gt;</code> - set destination port</li>
+</ul>
+<h6>Read and write to TCP or UDP sockets with common bash tools</h6>
+<pre><code class="language-bash">exec 5&lt;&gt;/dev/tcp/&lt;host&gt;/&lt;port&gt;; cat &lt;&amp;5 &amp; cat &gt;&amp;5; exec 5&gt;&amp;-
+</code></pre>
+<hr />
+<h5>Tool: <a href="http://www.tcpdump.org/" target="_blank" rel="noopener noreferrer">tcpdump</a></h5>
+<h6>Filter incoming (on interface) traffic (specific <a href="#" target="_blank" rel="noopener noreferrer">ip:port</a>)</h6>
+<pre><code class="language-bash">tcpdump -ne -i eth0 -Q in host 192.168.252.1 and port 443
+</code></pre>
+<ul>
+<li><code>-n</code> - don't convert addresses (<code>-nn</code> will not resolve hostnames or ports)</li>
+<li><code>-e</code> - print the link-level headers</li>
+<li><code>-i [iface|any]</code> - set interface</li>
+<li><code>-Q|-D [in|out|inout]</code> - choose send/receive direction (<code>-D</code> - for old tcpdump versions)</li>
+<li><code>host [ip|hostname]</code> - set host, also <code>[host not]</code></li>
+<li><code>[and|or]</code> - set logic</li>
+<li><code>port [1-65535]</code> - set port number, also <code>[port not]</code></li>
+</ul>
+<h6>Filter incoming (on interface) traffic (specific <a href="#" target="_blank" rel="noopener noreferrer">ip:port</a>) and write to a file</h6>
+<pre><code class="language-bash">tcpdump -ne -i eth0 -Q in host 192.168.252.1 and port 443 -c 5 -w tcpdump.pcap
+</code></pre>
+<ul>
+<li><code>-c [num]</code> - capture only num number of packets</li>
+<li><code>-w [filename]</code> - write packets to file, <code>-r [filename]</code> - reading from file</li>
+</ul>
+<h6>Capture all ICMP packets</h6>
+<pre><code class="language-bash">tcpdump -nei eth0 icmp
+</code></pre>
+<h6>Check protocol used (TCP or UDP) for service</h6>
+<pre><code class="language-bash">tcpdump -nei eth0 tcp port 22 -vv -X | egrep "TCP|UDP"
+</code></pre>
+<h6>Display ASCII text (to parse the output using grep or other)</h6>
+<pre><code class="language-bash">tcpdump -i eth0 -A -s0 port 443
+</code></pre>
+<h6>Grab everything between two keywords</h6>
+<pre><code class="language-bash">tcpdump -i eth0 port 80 -X | sed -n -e '/username/,/=ldap/ p'
+</code></pre>
+<h6>Grab user and pass ever plain http</h6>
+<pre><code class="language-bash">tcpdump -i eth0  port http -l -A | egrep -i \
+'pass=|pwd=|log=|login=|user=|username=|pw=|passw=|passwd=|password=|pass:|user:|username:|password:|login:|pass |user ' \
+--color=auto --line-buffered -B20
+</code></pre>
+<h6>Extract HTTP User Agent from HTTP request header</h6>
+<pre><code class="language-bash">tcpdump -ei eth0 -nn -A -s1500 -l | grep "User-Agent:"
+</code></pre>
+<h6>Capture only HTTP GET and POST packets</h6>
+<pre><code class="language-bash">tcpdump -ei eth0 -s 0 -A -vv \
+'tcp[((tcp[12:1] &amp; 0xf0) &gt;&gt; 2):4] = 0x47455420' or 'tcp[((tcp[12:1] &amp; 0xf0) &gt;&gt; 2):4] = 0x504f5354'
+</code></pre>
+<p>or simply:</p>
+<pre><code class="language-bash">tcpdump -ei eth0 -s 0 -v -n -l | egrep -i "POST /|GET /|Host:"
+</code></pre>
+<h6>Rotate capture files</h6>
+<pre><code class="language-bash">tcpdump -ei eth0 -w /tmp/capture-%H.pcap -G 3600 -C 200
+</code></pre>
+<ul>
+<li><code>-G &lt;num&gt;</code> - pcap will be created every <code>&lt;num&gt;</code> seconds</li>
+<li><code>-C &lt;size&gt;</code> - close the current pcap and open a new one if is larger than <code>&lt;size&gt;</code></li>
+</ul>
+<h6>Top hosts by packets</h6>
+<pre><code class="language-bash">tcpdump -ei enp0s25 -nnn -t -c 200 | cut -f 1,2,3,4 -d '.' | sort | uniq -c | sort -nr | head -n 20
+</code></pre>
+<h6>Excludes any RFC 1918 private address</h6>
+<pre><code class="language-bash">tcpdump -nei eth0 'not (src net (10 or 172.16/12 or 192.168/16) and dst net (10 or 172.16/12 or 192.168/16))'
+</code></pre>
+<hr />
+<h5>Tool: <a href="http://tcpick.sourceforge.net/" target="_blank" rel="noopener noreferrer">tcpick</a></h5>
+<h6>Analyse packets in real-time</h6>
+<pre><code class="language-bash">while true ; do tcpick -a -C -r dump.pcap ; sleep 2 ; clear ; done
+</code></pre>
+<hr />
+<h5>Tool: <a href="http://ngrep.sourceforge.net/usage.html" target="_blank" rel="noopener noreferrer">ngrep</a></h5>
+<pre><code class="language-bash">ngrep -d eth0 "www.domain.com" port 443
+</code></pre>
+<ul>
+<li><code>-d [iface|any]</code> - set interface</li>
+<li><code>[domain]</code> - set hostname</li>
+<li><code>port [1-65535]</code> - set port number</li>
+</ul>
+<pre><code class="language-bash">ngrep -d eth0 "www.domain.com" src host 10.240.20.2 and port 443
+</code></pre>
+<ul>
+<li><code>(host [ip|hostname])</code> - filter by ip or hostname</li>
+<li><code>(port [1-65535])</code> - filter by port number</li>
+</ul>
+<pre><code class="language-bash">ngrep -d eth0 -qt -O ngrep.pcap "www.domain.com" port 443
+</code></pre>
+<ul>
+<li><code>-q</code> - quiet mode (only payloads)</li>
+<li><code>-t</code> - added timestamps</li>
+<li><code>-O [filename]</code> - save output to file, <code>-I [filename]</code> - reading from file</li>
+</ul>
+<pre><code class="language-bash">ngrep -d eth0 -qt 'HTTP' 'tcp'
+</code></pre>
+<ul>
+<li><code>HTTP</code> - show http headers</li>
+<li><code>tcp|udp</code> - set protocol</li>
+<li><code>[src|dst] host [ip|hostname]</code> - set direction for specific node</li>
+</ul>
+<pre><code class="language-bash">ngrep -l -q -d eth0 -i "User-Agent: curl*"
+</code></pre>
+<ul>
+<li><code>-l</code> - stdout line buffered</li>
+<li><code>-i</code> - case-insensitive search</li>
+</ul>
+<hr />
+<h5>Tool: <a href="http://www.hping.org/" target="_blank" rel="noopener noreferrer">hping3</a></h5>
+<pre><code class="language-bash">hping3 -V -p 80 -s 5050 &lt;scan_type&gt; www.google.com
+</code></pre>
+<ul>
+<li><code>-V|--verbose</code> - verbose mode</li>
+<li><code>-p|--destport</code> - set destination port</li>
+<li><code>-s|--baseport</code> - set source port</li>
+<li><code>&lt;scan_type&gt;</code> - set scan type<ul>
+<li><code>-F|--fin</code> - set FIN flag, port open if no reply</li>
+<li><code>-S|--syn</code> - set SYN flag</li>
+<li><code>-P|--push</code> - set PUSH flag</li>
+<li><code>-A|--ack</code> - set ACK flag (use when ping is blocked, RST response back if the port is open)</li>
+<li><code>-U|--urg</code> - set URG flag</li>
+<li><code>-Y|--ymas</code> - set Y unused flag (0x80 - nullscan), port open if no reply</li>
+<li><code>-M 0 -UPF</code> - set TCP sequence number and scan type (URG+PUSH+FIN), port open if no reply</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-bash">hping3 -V -c 1 -1 -C 8 www.google.com
+</code></pre>
+<ul>
+<li><code>-c [num]</code> - packet count</li>
+<li><code>-1</code> - set ICMP mode</li>
+<li><code>-C|--icmptype [icmp-num]</code> - set icmp type (default icmp-echo = 8)</li>
+</ul>
+<pre><code class="language-bash">hping3 -V -c 1000000 -d 120 -S -w 64 -p 80 --flood --rand-source &lt;remote_host&gt;
+</code></pre>
+<ul>
+<li><code>--flood</code> - sent packets as fast as possible (don't show replies)</li>
+<li><code>--rand-source</code> - random source address mode</li>
+<li><code>-d --data</code> - data size</li>
+<li><code>-w|--win</code> - winsize (default 64)</li>
+</ul>
+<hr />
+<h5>Tool: <a href="https://nmap.org/" target="_blank" rel="noopener noreferrer">nmap</a></h5>
+<h6>Ping scans the network</h6>
+<pre><code class="language-bash">nmap -sP 192.168.0.0/24
+</code></pre>
+<h6>Show only open ports</h6>
+<pre><code class="language-bash">nmap -F --open 192.168.0.0/24
+</code></pre>
+<h6>Full TCP port scan using with service version detection</h6>
+<pre><code class="language-bash">nmap -p 1-65535 -sV -sS -T4 192.168.0.0/24
+</code></pre>
+<h6>Nmap scan and pass output to Nikto</h6>
+<pre><code class="language-bash">nmap -p80,443 192.168.0.0/24 -oG - | nikto.pl -h -
+</code></pre>
+<h6>Recon specific ip:service with Nmap NSE scripts stack</h6>
+<pre><code class="language-bash"># Set variables:
+_hosts="192.168.250.10"
+_ports="80,443"
+
+# Set Nmap NSE scripts stack:
+_nmap_nse_scripts="+dns-brute,\
+                   +http-auth-finder,\
+                   +http-chrono,\
+                   +http-cookie-flags,\
+                   +http-cors,\
+                   +http-cross-domain-policy,\
+                   +http-csrf,\
+                   +http-dombased-xss,\
+                   +http-enum,\
+                   +http-errors,\
+                   +http-git,\
+                   +http-grep,\
+                   +http-internal-ip-disclosure,\
+                   +http-jsonp-detection,\
+                   +http-malware-host,\
+                   +http-methods,\
+                   +http-passwd,\
+                   +http-phpself-xss,\
+                   +http-php-version,\
+                   +http-robots.txt,\
+                   +http-sitemap-generator,\
+                   +http-shellshock,\
+                   +http-stored-xss,\
+                   +http-title,\
+                   +http-unsafe-output-escaping,\
+                   +http-useragent-tester,\
+                   +http-vhosts,\
+                   +http-waf-detect,\
+                   +http-waf-fingerprint,\
+                   +http-xssed,\
+                   +traceroute-geolocation.nse,\
+                   +ssl-enum-ciphers,\
+                   +whois-domain,\
+                   +whois-ip"
+
+# Set Nmap NSE script params:
+_nmap_nse_scripts_args="dns-brute.domain=${_hosts},http-cross-domain-policy.domain-lookup=true,"
+_nmap_nse_scripts_args+="http-waf-detect.aggro,http-waf-detect.detectBodyChanges,"
+_nmap_nse_scripts_args+="http-waf-fingerprint.intensive=1"
+
+# Perform scan:
+nmap --script="$_nmap_nse_scripts" --script-args="$_nmap_nse_scripts_args" -p "$_ports" "$_hosts"
+</code></pre>
+<hr />
+<h5>Tool: <a href="http://netcat.sourceforge.net/" target="_blank" rel="noopener noreferrer">netcat</a></h5>
+<pre><code class="language-bash">nc -kl 5000
+</code></pre>
+<ul>
+<li><code>-l</code> - listen for an incoming connection</li>
+<li><code>-k</code> - listening after client has disconnected</li>
+<li><code>&gt;filename.out</code> - save receive data to file (optional)</li>
+</ul>
+<pre><code class="language-bash">nc 192.168.0.1 5051 &lt; filename.in
+</code></pre>
+<ul>
+<li><code>&lt; filename.in</code> - send data to remote host</li>
+</ul>
+<pre><code class="language-bash">nc -vz 10.240.30.3 5000
+</code></pre>
+<ul>
+<li><code>-v</code> - verbose output</li>
+<li><code>-z</code> - scan for listening daemons</li>
+</ul>
+<pre><code class="language-bash">nc -vzu 10.240.30.3 1-65535
+</code></pre>
+<ul>
+<li><code>-u</code> - scan only udp ports</li>
+</ul>
+<h6>Transfer data file (archive)</h6>
+<pre><code class="language-bash">server&gt; nc -l 5000 | tar xzvfp -
+client&gt; tar czvfp - /path/to/dir | nc 10.240.30.3 5000
+</code></pre>
+<h6>Launch remote shell</h6>
+<pre><code class="language-bash"># 1)
+server&gt; nc -l 5000 -e /bin/bash
+client&gt; nc 10.240.30.3 5000
+
+# 2)
+server&gt; rm -f /tmp/f; mkfifo /tmp/f
+server&gt; cat /tmp/f | /bin/bash -i 2&gt;&amp;1 | nc -l 127.0.0.1 5000 &gt; /tmp/f
+client&gt; nc 10.240.30.3 5000
+</code></pre>
+<h6>Simple file server</h6>
+<pre><code class="language-bash">while true ; do nc -l 5000 | tar -xvf - ; done
+</code></pre>
+<h6>Simple minimal HTTP Server</h6>
+<pre><code class="language-bash">while true ; do nc -l -p 1500 -c 'echo -e "HTTP/1.1 200 OK\n\n $(date)"' ; done
+</code></pre>
+<h6>Simple HTTP Server</h6>
+<blockquote>
+<p>Restarts web server after each request - remove <code>while</code> condition for only single connection.</p>
+</blockquote>
+<pre><code class="language-bash">cat &gt; index.html &lt;&lt; __EOF__
+&lt;!doctype html&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8"&gt;
+        &lt;meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"&gt;
+        &lt;title&gt;&lt;/title&gt;
+        &lt;meta name="description" content=""&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+
+    &lt;p&gt;
+
+      Hello! It's a site.
+
+    &lt;/p&gt;
+
+    &lt;/body&gt;
+&lt;/html&gt;
+__EOF__
+</code></pre>
+<pre><code class="language-bash">server&gt; while : ; do \
+(echo -ne "HTTP/1.1 200 OK\r\nContent-Length: $(wc -c &lt;index.html)\r\n\r\n" ; cat index.html;) | \
+nc -l -p 5000 \
+; done
+</code></pre>
+<ul>
+<li><code>-p</code> - port number</li>
+</ul>
+<h6>Simple HTTP Proxy (single connection)</h6>
+<pre><code class="language-bash">#!/usr/bin/env bash
+
+if [[ $# != 2 ]] ; then
+  printf "%s\\n" \
+         "usage: ./nc-proxy listen-port bk_host:bk_port"
+fi
+
+_listen_port="$1"
+_bk_host=$(echo "$2" | cut -d ":" -f1)
+_bk_port=$(echo "$2" | cut -d ":" -f2)
+
+printf "  lport: %s\\nbk_host: %s\\nbk_port: %s\\n\\n" \
+       "$_listen_port" "$_bk_host" "$_bk_port"
+
+_tmp=$(mktemp -d)
+_back="$_tmp/pipe.back"
+_sent="$_tmp/pipe.sent"
+_recv="$_tmp/pipe.recv"
+
+trap 'rm -rf "$_tmp"' EXIT
+
+mkfifo -m 0600 "$_back" "$_sent" "$_recv"
+
+sed "s/^/=&gt; /" &lt;"$_sent" &amp;
+sed "s/^/&lt;=  /" &lt;"$_recv" &amp;
+
+nc -l -p "$_listen_port" &lt;"$_back" | \
+tee "$_sent" | \
+nc "$_bk_host" "$_bk_port" | \
+tee "$_recv" &gt;"$_back"
+</code></pre>
+<pre><code class="language-bash">server&gt; chmod +x nc-proxy &amp;&amp; ./nc-proxy 8080 192.168.252.10:8000
+  lport: 8080
+bk_host: 192.168.252.10
+bk_port: 8000
+
+client&gt; http -p h 10.240.30.3:8080
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Cache-Control: max-age=31536000
+Content-Length: 2748
+Content-Type: text/html; charset=utf-8
+Date: Sun, 01 Jul 2018 20:12:08 GMT
+Last-Modified: Sun, 01 Apr 2018 21:53:37 GMT
+</code></pre>
+<h6>Create a single-use TCP or UDP proxy</h6>
+<pre><code class="language-bash">### TCP -&gt; TCP
+nc -l -p 2000 -c "nc [ip|hostname] 3000"
+
+### TCP -&gt; UDP
+nc -l -p 2000 -c "nc -u [ip|hostname] 3000"
+
+### UDP -&gt; UDP
+nc -l -u -p 2000 -c "nc -u [ip|hostname] 3000"
+
+### UDP -&gt; TCP
+nc -l -u -p 2000 -c "nc [ip|hostname] 3000"
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://gnutls.org/manual/html_node/gnutls_002dcli-Invocation.html" target="_blank" rel="noopener noreferrer">gnutls-cli</a></h5>
+<h6>Testing connection to remote host (with SNI support)</h6>
+<pre><code class="language-bash">gnutls-cli -p 443 google.com
+</code></pre>
+<h6>Testing connection to remote host (without SNI support)</h6>
+<pre><code class="language-bash">gnutls-cli --disable-sni -p 443 google.com
+</code></pre>
+<hr />
+<h5>Tool: <a href="http://www.dest-unreach.org/socat/doc/socat.html" target="_blank" rel="noopener noreferrer">socat</a></h5>
+<h6>Testing remote connection to port</h6>
+<pre><code class="language-bash">socat - TCP4:10.240.30.3:22
+</code></pre>
+<ul>
+<li><code>-</code> - standard input (STDIO)</li>
+<li><code>TCP4:&lt;params&gt;</code> - set tcp4 connection with specific params<ul>
+<li><code>[hostname|ip]</code> - set hostname/ip</li>
+<li><code>[1-65535]</code> - set port number</li>
+</ul>
+</li>
+</ul>
+<h6>Redirecting TCP-traffic to a UNIX domain socket under Linux</h6>
+<pre><code class="language-bash">socat TCP-LISTEN:1234,bind=127.0.0.1,reuseaddr,fork,su=nobody,range=127.0.0.0/8 UNIX-CLIENT:/tmp/foo
+</code></pre>
+<ul>
+<li><code>TCP-LISTEN:&lt;params&gt;</code> - set tcp listen with specific params<ul>
+<li><code>[1-65535]</code> - set port number</li>
+<li><code>bind=[hostname|ip]</code> - set bind hostname/ip</li>
+<li><code>reuseaddr</code> - allows other sockets to bind to an address</li>
+<li><code>fork</code> - keeps the parent process attempting to produce more connections</li>
+<li><code>su=nobody</code> - set user</li>
+<li><code>range=[ip-range]</code> - ip range</li>
+</ul>
+</li>
+<li><code>UNIX-CLIENT:&lt;params&gt;</code> - communicates with the specified peer socket<ul>
+<li><code>filename</code> - define socket</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h5>Tool: <a href="http://lcamtuf.coredump.cx/p0f3/" target="_blank" rel="noopener noreferrer">p0f</a></h5>
+<h6>Set iface in promiscuous mode and dump traffic to the log file</h6>
+<pre><code class="language-bash">p0f -i enp0s25 -p -d -o /dump/enp0s25.log
+</code></pre>
+<ul>
+<li><code>-i</code> - listen on the specified interface</li>
+<li><code>-p</code> - set interface in promiscuous mode</li>
+<li><code>-d</code> - fork into background</li>
+<li><code>-o</code> - output file</li>
+</ul>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Netstat" target="_blank" rel="noopener noreferrer">netstat</a></h5>
+<h6>Graph # of connections for each hosts</h6>
+<pre><code class="language-bash">netstat -an | awk '/ESTABLISHED/ { split($5,ip,":"); if (ip[1] !~ /^$/) print ip[1] }' | \
+sort | uniq -c | awk '{ printf("%s\t%s\t",$2,$1) ; for (i = 0; i &lt; $1; i++) {printf("*")}; print "" }'
+</code></pre>
+<h6>Monitor open connections for specific port including listen, count and sort it per IP</h6>
+<pre><code class="language-bash">watch "netstat -plan | grep :443 | awk {'print \$5'} | cut -d: -f 1 | sort | uniq -c | sort -nk 1"
+</code></pre>
+<h6>Grab banners from local IPv4 listening ports</h6>
+<pre><code class="language-bash">netstat -nlt | grep 'tcp ' | grep -Eo "[1-9][0-9]*" | xargs -I {} sh -c "echo "" | nc -v -n -w1 127.0.0.1 {}"
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Rsync" target="_blank" rel="noopener noreferrer">rsync</a></h5>
+<h6>Rsync remote data as root using sudo</h6>
+<pre><code class="language-bash">rsync --rsync-path 'sudo rsync' username@hostname:/path/to/dir/ /local/
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Host_(Unix)" target="_blank" rel="noopener noreferrer">host</a></h5>
+<h6>Resolves the domain name (using external dns server)</h6>
+<pre><code class="language-bash">host google.com 9.9.9.9
+</code></pre>
+<h6>Checks the domain administrator (SOA record)</h6>
+<pre><code class="language-bash">host -t soa google.com 9.9.9.9
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://en.wikipedia.org/wiki/Dig_(command)" target="_blank" rel="noopener noreferrer">dig</a></h5>
+<h6>Resolves the domain name (short output)</h6>
+<pre><code class="language-bash">dig google.com +short
+</code></pre>
+<h6>Lookup NS record for specific domain</h6>
+<pre><code class="language-bash">dig @9.9.9.9 google.com NS
+</code></pre>
+<h6>Query only answer section</h6>
+<pre><code class="language-bash">dig google.com +nocomments +noquestion +noauthority +noadditional +nostats
+</code></pre>
+<h6>Query ALL DNS Records</h6>
+<pre><code class="language-bash">dig google.com ANY +noall +answer
+</code></pre>
+<h6>DNS Reverse Look-up</h6>
+<pre><code class="language-bash">dig -x 172.217.16.14 +short
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://certbot.eff.org/" target="_blank" rel="noopener noreferrer">certbot</a></h5>
+<h6>Generate multidomain certificate</h6>
+<pre><code class="language-bash">certbot certonly -d example.com -d www.example.com
+</code></pre>
+<h6>Generate wildcard certificate</h6>
+<pre><code class="language-bash">certbot certonly --manual --preferred-challenges=dns -d example.com -d *.example.com
+</code></pre>
+<h6>Generate certificate with 4096 bit private key</h6>
+<pre><code class="language-bash">certbot certonly -d example.com -d www.example.com --rsa-key-size 4096
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://github.com/trimstray/the-book-of-secret-knowledge#tool-network-other" target="_blank" rel="noopener noreferrer">network-other</a></h5>
+<h6>Get all subnets for specific AS (Autonomous system)</h6>
+<pre><code class="language-bash">AS="AS32934"
+whois -h whois.radb.net -- "-i origin ${AS}" | \
+grep "^route:" | \
+cut -d ":" -f2 | \
+sed -e 's/^[ \t]//' | \
+sort -n -t . -k 1,1 -k 2,2 -k 3,3 -k 4,4 | \
+cut -d ":" -f2 | \
+sed -e 's/^[ \t]/allow /' | \
+sed 's/$/;/' | \
+sed 's/allow  */subnet -&gt; /g'
+</code></pre>
+<h6>Resolves domain name from dns.google.com with curl and jq</h6>
+<pre><code class="language-bash">_dname="google.com" ; curl -s "https://dns.google.com/resolve?name=${_dname}&amp;type=A" | jq .
+</code></pre>
+<h5>Tool: <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer">git</a></h5>
+<h6>Log alias for a decent view of your repo</h6>
+<pre><code class="language-bash"># 1)
+git log --oneline --decorate --graph --all
+
+# 2)
+git log --graph \
+--pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)&lt;%an&gt;%Creset' \
+--abbrev-commit
+</code></pre>
+<hr />
+<h5>Tool: <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">python</a></h5>
+<h6>Static HTTP web server</h6>
+<pre><code class="language-bash"># Python 3.x
+python3 -m http.server 8000 --bind 127.0.0.1
+
+# Python 2.x
+python -m SimpleHTTPServer 8000
+</code></pre>
+<h6>Static HTTP web server with SSL support</h6>
+<pre><code class="language-bash"># Python 3.x
+from http.server import HTTPServer, BaseHTTPRequestHandler
+import ssl
+
+httpd = HTTPServer(('localhost', 4443), BaseHTTPRequestHandler)
+
+httpd.socket = ssl.wrap_socket (httpd.socket,
+        keyfile="path/to/key.pem",
+        certfile='path/to/cert.pem', server_side=True)
+
+httpd.serve_forever()
+
+# Python 2.x
+import BaseHTTPServer, SimpleHTTPServer
+import ssl
+
+httpd = BaseHTTPServer.HTTPServer(('localhost', 4443),
+        SimpleHTTPServer.SimpleHTTPRequestHandler)
+
+httpd.socket = ssl.wrap_socket (httpd.socket,
+        keyfile="path/tp/key.pem",
+        certfile='path/to/cert.pem', server_side=True)
+
+httpd.serve_forever()
+</code></pre>
+<h6>Encode base64</h6>
+<pre><code class="language-bash">python -m base64 -e &lt;&lt;&lt; "sample string"
+</code></pre>
+<h6>Decode base64</h6>
+<pre><code class="language-bash">python -m base64 -d &lt;&lt;&lt; "dGhpcyBpcyBlbmNvZGVkCg=="
+</code></pre>
+<h5>Tool: <a href="http://www.grymoire.com/Unix/Awk.html" target="_blank" rel="noopener noreferrer">awk</a></h5>
+<h6>Search for matching lines</h6>
+<pre><code class="language-bash"># egrep foo
+awk '/foo/' filename
+</code></pre>
+<h6>Search non matching lines</h6>
+<pre><code class="language-bash"># egrep -v foo
+awk '!/foo/' filename
+</code></pre>
+<h6>Print matching lines with numbers</h6>
+<pre><code class="language-bash"># egrep -n foo
+awk '/foo/{print FNR,$0}' filename
+</code></pre>
+<h6>Print the last column</h6>
+<pre><code class="language-bash">awk '{print $NF}' filename
+</code></pre>
+<h6>Find all the lines longer than 80 characters</h6>
+<pre><code class="language-bash">awk 'length($0)&gt;80{print FNR,$0}' filename
+</code></pre>
+<h6>Print only lines of less than 80 characters</h6>
+<pre><code class="language-bash">awk 'length &lt; 80' filename
+</code></pre>
+<h6>Print double new lines a file</h6>
+<pre><code class="language-bash">awk '1; { print "" }' filename
+</code></pre>
+<h6>Print line numbers</h6>
+<pre><code class="language-bash">awk '{ print FNR "\t" $0 }' filename
+awk '{ printf("%5d : %s\n", NR, $0) }' filename   # in a fancy manner
+</code></pre>
+<h6>Print line numbers for only non-blank lines</h6>
+<pre><code class="language-bash">awk 'NF { $0=++a " :" $0 }; { print }' filename
+</code></pre>
+<h6>Print the line and the next two (i=5) lines after the line matching regexp</h6>
+<pre><code class="language-bash">awk '/foo/{i=5+1;}{if(i){i--; print;}}' filename
+</code></pre>
+<h6>Print the lines starting at the line matching 'server {' until the line matching '}'</h6>
+<pre><code class="language-bash">awk '/server {/,/}/' filename
+</code></pre>
+<h6>Print multiple columns with separators</h6>
+<pre><code class="language-bash">awk -F' ' '{print "ip:\t" $2 "\n port:\t" $3' filename
+</code></pre>
+<h6>Remove empty lines</h6>
+<pre><code class="language-bash">awk 'NF &gt; 0' filename
+
+# alternative:
+awk NF filename
+</code></pre>
+<h6>Delete trailing white space (spaces, tabs)</h6>
+<pre><code class="language-bash">awk '{sub(/[ \t]*$/, "");print}' filename
+</code></pre>
+<h6>Delete leading white space</h6>
+<pre><code class="language-bash">awk '{sub(/^[ \t]+/, ""); print}' filename
+</code></pre>
+<h6>Remove duplicate consecutive lines</h6>
+<pre><code class="language-bash"># uniq
+awk 'a !~ $0{print}; {a=$0}' filename
+</code></pre>
+<h6>Remove duplicate entries in a file without sorting</h6>
+<pre><code class="language-bash">awk '!x[$0]++' filename
+</code></pre>
+<h6>Exclude multiple columns</h6>
+<pre><code class="language-bash">awk '{$1=$3=""}1' filename
+</code></pre>
+<h6>Substitute foo for bar on lines matching regexp</h6>
+<pre><code class="language-bash">awk '/regexp/{gsub(/foo/, "bar")};{print}' filename
+</code></pre>
+<h6>Add some characters at the beginning of matching lines</h6>
+<pre><code class="language-bash">awk '/regexp/{sub(/^/, "++++"); print;next;}{print}' filename
+</code></pre>
+<h6>Get the last hour of Apache logs</h6>
+<pre><code class="language-bash">awk '/'$(date -d "1 hours ago" "+%d\\/%b\\/%Y:%H:%M")'/,/'$(date "+%d\\/%b\\/%Y:%H:%M")'/ { print $0 }' \
+/var/log/httpd/access_log
+</code></pre>
+<hr />
+<h5>Tool: <a href="http://www.grymoire.com/Unix/Sed.html" target="_blank" rel="noopener noreferrer">sed</a></h5>
+<h6>Print a specific line from a file</h6>
+<pre><code class="language-bash">sed -n 10p /path/to/file
+</code></pre>
+<h6>Remove a specific line from a file</h6>
+<pre><code class="language-bash">sed -i 10d /path/to/file
+# alternative (BSD): sed -i'' 10d /path/to/file
+</code></pre>
+<h6>Remove a range of lines from a file</h6>
+<pre><code class="language-bash">sed -i &lt;file&gt; -re '&lt;start&gt;,&lt;end&gt;d'
+</code></pre>
+<h6>Replace newline(s) with a space</h6>
+<pre><code class="language-bash">sed ':a;N;$!ba;s/\n/ /g' /path/to/file
+
+# cross-platform compatible syntax:
+sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/ /g' /path/to/file
+</code></pre>
+<ul>
+<li><code>:a</code> create a label <code>a</code></li>
+<li><code>N</code> append the next line to the pattern space</li>
+<li><code>$!</code> if not the last line, ba branch (go to) label <code>a</code></li>
+<li><code>s</code> substitute, <code>/\n/</code> regex for new line, <code>/ /</code> by a space, <code>/g</code> global match (as many times as it can)</li>
+</ul>
+<p>Alternatives:</p>
+<pre><code class="language-bash"># perl version (sed-like speed):
+perl -p -e 's/\n/ /' /path/to/file
+
+# bash version (slow):
+while read line ; do printf "%s" "$line " ; done &lt; file
+</code></pre>
+<h6>Delete string +N next lines</h6>
+<pre><code class="language-bash">sed '/start/,+4d' /path/to/file
+</code></pre>
+<hr />
+<h5>Tool: <a href="http://www.grymoire.com/Unix/Grep.html" target="_blank" rel="noopener noreferrer">grep</a></h5>
+<h6>Search for a "pattern" inside all files in the current directory</h6>
+<pre><code class="language-bash">grep -rn "pattern"
+grep -RnisI "pattern" *
+fgrep "pattern" * -R
+</code></pre>
+<h6>Show only for multiple patterns</h6>
+<pre><code class="language-bash">grep 'INFO*'\''WARN' filename
+grep 'INFO\|WARN' filename
+grep -e INFO -e WARN filename
+grep -E '(INFO|WARN)' filename
+egrep "INFO|WARN" filename
+</code></pre>
+<h6>Except multiple patterns</h6>
+<pre><code class="language-bash">grep -vE '(error|critical|warning)' filename
+</code></pre>
+<h6>Show data from file without comments</h6>
+<pre><code class="language-bash">grep -v ^[[:space:]]*# filename
+</code></pre>
+<h6>Show data from file without comments and new lines</h6>
+<pre><code class="language-bash">egrep -v '#|^$' filename
+</code></pre>
+<h6>Show strings with a dash/hyphen</h6>
+<pre><code class="language-bash">grep -e -- filename
+grep -- -- filename
+grep "\-\-" filename
+</code></pre>
+<h6>Remove blank lines from a file and save output to new file</h6>
+<pre><code class="language-bash">grep . filename &gt; newfilename
+</code></pre>
+<h5>Tool: <a href="https://www.perl.org/" target="_blank" rel="noopener noreferrer">perl</a></h5>
+<h6>Search and replace (in place)</h6>
+<pre><code class="language-bash">perl -i -pe's/SEARCH/REPLACE/' filename
+</code></pre>
+<h6>Edit of <code>*.conf</code> files changing all foo to bar (and backup original)</h6>
+<pre><code class="language-bash">perl -p -i.orig -e 's/\bfoo\b/bar/g' *.conf
+</code></pre>
+<h6>Prints the first 20 lines from <code>*.conf</code> files</h6>
+<pre><code class="language-bash">perl -pe 'exit if $. &gt; 20' *.conf
+</code></pre>
+<h6>Search lines 10 to 20</h6>
+<pre><code class="language-bash">perl -ne 'print if 10 .. 20' filename
+</code></pre>
+<h6>Delete first 10 lines (and backup original)</h6>
+<pre><code class="language-bash">perl -i.orig -ne 'print unless 1 .. 10' filename
+</code></pre>
+<h6>Delete all but lines between foo and bar (and backup original)</h6>
+<pre><code class="language-bash">perl -i.orig -ne 'print unless /^foo$/ .. /^bar$/' filename
+</code></pre>
+<h6>Reduce multiple blank lines to a single line</h6>
+<pre><code class="language-bash">perl -p -i -00pe0 filename
+</code></pre>
+<h6>Convert tabs to spaces (1t = 2sp)</h6>
+<pre><code class="language-bash">perl -p -i -e 's/\t/  /g' filename
+</code></pre>
+<h6>Read input from a file and report number of lines and characters</h6>
+<pre><code class="language-bash">perl -lne '$i++; $in += length($_); END { print "$i lines, $in characters"; }' filename
+</code></pre>
+</article>
+<footer>Source: <a href="https://github.com/trimstray/the-book-of-secret-knowledge/blob/7d37069a361d3fd9f214480755f7969744e866fa/README.md">trimstray / The Book of Secret Knowledge</a> ·
+<a href="../../data/upstream-LICENSE.md">MIT · Copyright © 2017 trimstray</a> · <a href="../../">Chapter index</a></footer></main></body></html>

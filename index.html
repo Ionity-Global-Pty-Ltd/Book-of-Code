@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111c1a">
+  <meta name="description" content="The complete Book of Secret Knowledge, reimagined as a searchable study library. Tools, examples, chapter pages, personal ratings, and safety guidance.">
+  <link rel="canonical" href="https://ionity-global-pty-ltd.github.io/Book-of-Code/">
+  <title>Book of Code — A field guide for curious builders</title>
+  <link rel="icon" href="./assets/book-CXiAQ0Ex.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-CCjwOxIv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-N_4GhP-C.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3e%3crect%20width='40'%20height='40'%20rx='11'%20fill='%23c4edb7'/%3e%3cpath%20d='M10%2011h8c3%200%204%202%204%202s1-2%204-2h4v19h-5c-2%200-3%202-3%202s-2-2-5-2h-7z'%20fill='none'%20stroke='%23172b25'%20stroke-width='2'/%3e%3cpath%20d='M22%2013v18M14%2017h4m-4%205h4m8-5h2'%20stroke='%23172b25'%20stroke-width='2'/%3e%3c/svg%3e" alt="" width="34" height="34"><span>Book of Code<small>THE KNOWLEDGE LIBRARY</small></span></a>
+    <div class="nav-label">YOUR WORKSPACE</div>
+    <button class="nav-item active" id="library">▦ <span>Explore library</span><span class="count" id="total">—</span></button>
+    <button class="nav-item" id="saved">☆ <span>Reading list</span><span class="count" id="saved-count">0</span></button>
+    <div class="nav-label chapter-label">CHAPTER INDEX <span>15</span></div>
+    <nav id="chapters" aria-label="Book chapters"></nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Open knowledge. Thoughtfully organized.<a href="./data/upstream-LICENSE.md">MIT licensed · Source attribution</a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Library <span class="slash">/</span> <strong id="breadcrumb">Explore</strong></span><div><a href="https://github.com/Ionity-Global-Pty-Ltd/Book-of-Code" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button id="ai-open" class="button dark">✧ Ask AI</button></div></header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="status-dot"></span> THE COMPLETE, OPEN-SOURCE EDITION</div><h1>Good knowledge.<br><span>Great possibilities.</span></h1><p>A field guide for curious builders. Discover tools, learn by example, and keep the knowledge that matters.</p><a class="hero-link" href="#catalog">Find your next discovery <span>↘</span></a></div>
+        <img class="hero-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzOTAiIGhlaWdodD0iMjkwIiB2aWV3Qm94PSIwIDAgMzkwIDI5MCI+CjxkZWZzPjxwYXR0ZXJuIGlkPSJkb3RzIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxIiBmaWxsPSIjZDZkY2NmIi8+PC9wYXR0ZXJuPjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjM5MCIgaGVpZ2h0PSIyOTAiIGZpbGw9InVybCgjZG90cykiLz48ZWxsaXBzZSBjeD0iMjA3IiBjeT0iMjUyIiByeD0iMTQzIiByeT0iMTUiIGZpbGw9IiNkZGUyZDYiLz4KPHBhdGggZD0iTTU2IDIwNiAyMjMgMTcxIDMzOSAyMTIgMTcxIDI1NHoiIGZpbGw9IiMxOTJmMjkiLz48cGF0aCBkPSJtNTYgMjA2IDExNSA0MHY4TDU2IDIxNHoiIGZpbGw9IiMzMjUwNDciLz48cGF0aCBkPSJtMTcxIDI0NiAxNjgtMzR2OWwtMTY4IDMzIiBmaWxsPSIjZTZlYmQ4Ii8+CjxwYXRoIGQ9Im02OCAxNzQgMTU4LTM4IDEwOSA0MC0xNTggNDJ6IiBmaWxsPSIjYjVkMmE0Ii8+PHBhdGggZD0ibTY4IDE3NCAxMDkgMzZ2OEw2OCAxODJ6IiBmaWxsPSIjODhhZDdjIi8+PHBhdGggZD0ibTE3NyAyMTAgMTU4LTM0djEwbC0xNTggMzIiIGZpbGw9IiNmN2Y4ZWMiLz4KPHBhdGggZD0ibTgxIDEzOCAxNTMtNDAgOTEgMzktMTUzIDQyeiIgZmlsbD0iI2RmYjc4OSIvPjxwYXRoIGQ9Im04MSAxMzggOTEgMzN2OGwtOTEtMzJ6IiBmaWxsPSIjYjk4ZDYxIi8+PHBhdGggZD0ibTE3MiAxNzEgMTUzLTM0djEwbC0xNTMgMzIiIGZpbGw9IiNmZmYzZGIiLz4KPHBhdGggZD0ibTEwNCAxMDQgMTM4LTM0IDc0IDM0LTEzOCAzNnoiIGZpbGw9IiMyMjNkMzIiLz48cGF0aCBkPSJtMTA0IDEwNCA3NCAyN3Y5bC03NC0yN3oiIGZpbGw9IiM0MTYzNGYiLz48cGF0aCBkPSJtMTc4IDEzMSAxMzgtMjd2MTBsLTEzOCAyNiIgZmlsbD0iI2U4ZWRkZiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNiZmUyYWUiIHN0cm9rZS13aWR0aD0iMiI+PHBhdGggZD0ibTE3MSA5OC0xNCA2IDE0IDZtMzktMTkgMTQgNi0xNCA2bS0yMyA3IDEwLTE4Ii8+PC9nPgo8Y2lyY2xlIGN4PSIzMDYiIGN5PSI1OCIgcj0iMzIiIGZpbGw9IiNmOGY4ZWQiIHN0cm9rZT0iI2FmYzNhMCIvPjxwYXRoIGQ9Im0yOTggNDUgMTggMjUtMjktN3oiIGZpbGw9IiMzMjU0NDUiLz48cGF0aCBkPSJtMjk4IDQ1IDIgMTctMTMgMSIgZmlsbD0iI2M4ZGZhOSIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjYyIiByPSIzIiBmaWxsPSIjZjhmOGVkIi8+CjxwYXRoIGQ9Ik00NSAxMjhjLTI5LTcwIDk2LTk4IDE1MC04M20xMzIgMzBjMzYgMzIgMzUgOTAgMyAxMDciIHN0cm9rZT0iIzljYjQ4ZCIgc3Ryb2tlLWRhc2hhcnJheT0iNCA2IiBmaWxsPSJub25lIi8+CjxnIGZpbGw9IiNhNGJiOTQiPjxwYXRoIGQ9Ik02OCA1M2gydjE0aC0yeiIvPjxwYXRoIGQ9Ik02MiA1OWgxNHYySDYyeiIvPjxjaXJjbGUgY3g9IjM1MSIgY3k9IjE1MyIgcj0iNCIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjM4IiByPSIzIi8+PC9nPgo8dGV4dCB4PSIxMTIiIHk9IjIwMSIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSI5IiBmaWxsPSIjMzE1NDQyIiB0cmFuc2Zvcm09InJvdGF0ZSgxOSAxMTIgMjAxKSI+RklFTEQgTk9URVMgLyAwMjwvdGV4dD48L3N2Zz4K" alt="Illustrated stack of code books with an orbiting compass" width="390" height="290">
+      </section>
+      <section class="stats" aria-label="Library overview"><div><strong id="stat-resources">—</strong><span>indexed resources</span></div><div><strong id="stat-chapters">15</strong><span>complete chapters</span></div><div><strong>100%</strong><span>open knowledge</span></div><div><strong>Yours</strong><span>a personal study space</span></div></section>
+      <section id="catalog">
+        <div class="section-heading"><div><div class="eyebrow">A LITTLE CURIOSITY GOES A LONG WAY</div><h2 id="heading">Explore the library</h2></div><div><a id="chapter-read" class="button" href="./chapters/" hidden>Read chapter ↗</a><button id="reset" class="text-button">Reset filters ↺</button></div></div>
+        <div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search resources" placeholder="Search tools, topics, or ask: how do I monitor a network?"><kbd>/</kbd></div>
+        <div class="filters"><label>Topic <select id="section"><option value="">All topics</option></select></label><label>Safety <select id="safety"><option value="">All guidance</option><option>Review before use</option><option>Authorized lab only</option></select></label><label>Sort <select id="sort"><option value="relevance">Relevance</option><option value="importance">Importance</option><option value="name">A–Z</option><option value="effectiveness">My effectiveness</option></select></label><span class="search-note">Local intent search · no tracking</span></div>
+        <div class="results-bar"><span id="results-count" role="status" aria-live="polite">Loading the complete catalogue…</span><span>Suggested importance · personal effectiveness</span></div>
+        <div id="cards" class="cards"></div>
+        <div class="pagination"><button id="previous" class="button">← Previous</button><span id="page-label"></span><button id="next" class="button">Next →</button></div>
+      </section>
+      <section class="study-banner"><div><span class="eyebrow">READ BEYOND THE CARD</span><h3>A whole book, not just a collection of links.</h3><p>Every original chapter and shell example is preserved in a shareable reading page.</p></div><a href="./chapters/" class="button dark">Open the book ↗</a></section>
+      <footer>Adapted from <a href="https://github.com/trimstray/the-book-of-secret-knowledge" target="_blank" rel="noopener noreferrer">trimstray’s The Book of Secret Knowledge</a>. MIT © 2017 trimstray.<br>Ratings are study aids, not audited benchmarks or safety guarantees. <a href="./data/upstream.md">Full source</a> · <a href="./sitemap.xml">Page index</a> · <a href="./data/upstream-LICENSE.md">License</a></footer>
+    </main>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title"><button class="close" aria-label="Close resource details">×</button><div id="detail-content"></div></dialog>
+  <dialog id="ai" aria-labelledby="ai-title"><button class="close" aria-label="Close AI assistant">×</button><div class="eyebrow">OPTIONAL · BRING YOUR OWN ACCESS</div><h2 id="ai-title">Ask your library.</h2><p>AI uses GitHub Models. Your question and up to eight matching catalogue excerpts will be sent to GitHub. A token with Models access is held only in memory, never stored. No token is needed for local search.</p><form id="ai-form"><label>GitHub token<input id="token" type="password" autocomplete="off" required placeholder="Token with models:read access"></label><label>Your question<textarea id="question" required maxlength="2000" placeholder="Which tools help me understand container monitoring?"></textarea></label><label class="consent"><input id="consent" type="checkbox" required> I consent to sending my question and matched excerpts to GitHub Models.</label><button class="button dark" id="ai-submit">Ask with sources ↗</button></form><div id="ai-answer" role="status" aria-live="polite"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

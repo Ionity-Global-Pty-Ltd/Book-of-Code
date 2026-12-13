@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shell Tricks | Book of Code</title>
+<meta name="description" content="Shell Tricks: the complete chapter from The Book of Secret Knowledge.">
+<link rel="canonical" href="https://ionity-global-pty-ltd.github.io/Book-of-Code/chapters/shell-tricks/"><link rel="stylesheet" href="../../reader.css"></head>
+<body><header><a href="../../">← Book of Code</a><span>THE COMPLETE EDITION</span></header>
+<main><div class="notice">Study, don't blindly execute. Examples may alter systems or require authorization. Links and tools are not safety-certified.</div>
+<article><h4>Shell Tricks  <a href="#anger-table-of-contents" target="_blank" rel="noopener noreferrer"><sup>[TOC]</sup></a></h4>
+<p>When you get a shell, it is generally not very clean, but after following these steps, you will have a fairly clean and comfortable shell to work with.</p>
+<ol>
+<li><code>script /dev/null -c bash</code></li>
+<li>Ctrl-Z (to send it to background)</li>
+<li><code>stty raw -echo; fg</code> (returns the shell to foreground)</li>
+<li><code>reset</code> (to reset terminal)</li>
+<li><code>xterm</code> (when asked for terminal type)</li>
+<li><code>export TERM=xterm; export SHELL=bash</code></li>
+</ol>
+</article>
+<footer>Source: <a href="https://github.com/trimstray/the-book-of-secret-knowledge/blob/7d37069a361d3fd9f214480755f7969744e866fa/README.md">trimstray / The Book of Secret Knowledge</a> ·
+<a href="../../data/upstream-LICENSE.md">MIT · Copyright © 2017 trimstray</a> · <a href="../../">Chapter index</a></footer></main></body></html>

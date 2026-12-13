@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shell functions | Book of Code</title>
+<meta name="description" content="Shell functions: the complete chapter from The Book of Secret Knowledge.">
+<link rel="canonical" href="https://ionity-global-pty-ltd.github.io/Book-of-Code/chapters/shell-functions/"><link rel="stylesheet" href="../../reader.css"></head>
+<body><header><a href="../../">← Book of Code</a><span>THE COMPLETE EDITION</span></header>
+<main><div class="notice">Study, don't blindly execute. Examples may alter systems or require authorization. Links and tools are not safety-certified.</div>
+<article><h4>Shell functions  <a href="#anger-table-of-contents" target="_blank" rel="noopener noreferrer"><sup>[TOC]</sup></a></h4>
+<h5>Table of Contents</h5>
+<ul>
+<li><a href="#domain-resolve" target="_blank" rel="noopener noreferrer">Domain resolve</a></li>
+<li><a href="#get-asn" target="_blank" rel="noopener noreferrer">Get ASN</a></li>
+</ul>
+<h6>Domain resolve</h6>
+<pre><code class="language-bash"># Dependencies:
+#   - curl
+#   - jq
+
+function DomainResolve() {
+
+  local _host="$1"
+
+  local _curl_base="curl --request GET"
+  local _timeout="15"
+
+  _host_ip=$($_curl_base -ks -m "$_timeout" "https://dns.google.com/resolve?name=${_host}&amp;type=A" | \
+  jq '.Answer[0].data' | tr -d "\"" 2&gt;/dev/null)
+
+  if [[ -z "$_host_ip" ]] || [[ "$_host_ip" == "null" ]] ; then
+
+    echo -en "Unsuccessful domain name resolution.\\n"
+
+  else
+
+    echo -en "$_host &gt; $_host_ip\\n"
+
+  fi
+
+}
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-bash">shell&gt; DomainResolve nmap.org
+nmap.org &gt; 45.33.49.119
+
+shell&gt; DomainResolve nmap.org
+Unsuccessful domain name resolution.
+</code></pre>
+<h6>Get ASN</h6>
+<pre><code class="language-bash"># Dependencies:
+#   - curl
+
+function GetASN() {
+
+  local _ip="$1"
+
+  local _curl_base="curl --request GET"
+  local _timeout="15"
+
+  _asn=$($_curl_base -ks -m "$_timeout" "http://ip-api.com/line/${_ip}?fields=as")
+
+  _state=$(echo $?)
+
+  if [[ -z "$_ip" ]] || [[ "$_ip" == "null" ]] || [[ "$_state" -ne 0 ]]; then
+
+    echo -en "Unsuccessful ASN gathering.\\n"
+
+  else
+
+    echo -en "$_ip &gt; $_asn\\n"
+
+  fi
+
+}
+</code></pre>
+<p>Example:</p>
+<pre><code class="language-bash">shell&gt; GetASN 1.1.1.1
+1.1.1.1 &gt; AS13335 Cloudflare, Inc.
+
+shell&gt; GetASN 0.0.0.0
+Unsuccessful ASN gathering.
+</code></pre>
+</article>
+<footer>Source: <a href="https://github.com/trimstray/the-book-of-secret-knowledge/blob/7d37069a361d3fd9f214480755f7969744e866fa/README.md">trimstray / The Book of Secret Knowledge</a> ·
+<a href="../../data/upstream-LICENSE.md">MIT · Copyright © 2017 trimstray</a> · <a href="../../">Chapter index</a></footer></main></body></html>
