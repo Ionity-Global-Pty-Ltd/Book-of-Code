@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A searchable gateway to The Book of Secret Knowledge.">
+  <title>Book of Code</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">Book of Code</a>
+    <a href="https://github.com/Ionity-Global-Pty-Ltd/Book-of-Code">View this project on GitHub ↗</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">A knowledge base for curious builders</p>
+      <h1>Find your next useful resource.</h1>
+      <p>Explore tools, guides, and ideas from <a href="https://github.com/trimstray/the-book-of-secret-knowledge">The Book of Secret Knowledge</a> by trimstray and its contributors.</p>
+    </section>
+
+    <section aria-labelledby="chapters-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Explore the collection</p>
+          <h2 id="chapters-heading">Chapters</h2>
+        </div>
+        <label class="search">
+          <span>Search chapters</span>
+          <input id="search" type="search" placeholder="Try “networks”" autocomplete="off" disabled>
+        </label>
+      </div>
+      <p id="status" role="status" aria-live="polite">Loading chapters from GitHub…</p>
+      <div id="chapters" class="chapters"></div>
+      <button id="retry" type="button" hidden>Try again</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Based on <a href="https://github.com/trimstray/the-book-of-secret-knowledge">The Book of Secret Knowledge</a>, an <a href="https://github.com/trimstray/the-book-of-secret-knowledge/blob/master/LICENSE.md">MIT-licensed</a> project by trimstray and contributors. Chapters open on GitHub.</p>
+  </footer>
+</body>
+</html>
